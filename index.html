@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachin_coderx - EduHub The Future of Learning</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #e0e7ff, transparent 40%),
+                        radial-gradient(circle at bottom left, #f3e8ff, transparent 40%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* Chat Animation */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+        }
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* WhatsApp Style Chat - IMPROVED */
+        .whatsapp-message {
+            max-width: 85%;
+            margin: 6px 0;
+            position: relative;
+        }
+        
+        .message-time {
+            font-size: 11px;
+            color: rgba(0, 0, 0, 0.45);
+            text-align: right;
+            margin-top: 2px;
+        }
+        
+        .message-status {
+            font-size: 12px;
+            margin-left: 4px;
+        }
+        
+        .message-tail {
+            position: absolute;
+            bottom: 0;
+            width: 8px;
+            height: 13px;
+        }
+        
+        .message-tail.left {
+            left: -7px;
+            background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='13' viewBox='0 0 8 13'%3E%3Cpath d='M1.533 3.568L8 12.193V1H2.812C1.042 1 .474 2.156 1.533 3.568z' fill='%23dcf8c6'/%3E%3C/svg%3E") no-repeat;
+        }
+        
+        .message-tail.right {
+            right: -7px;
+            background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='13' viewBox='0 0 8 13'%3E%3Cpath d='M5.188 1H0v11.193l6.467-8.625C7.526 2.156 6.958 1 5.188 1z' fill='%23d9fdd3'/%3E%3C/svg%3E") no-repeat;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            background: #fff;
+            border-radius: 18px;
+            width: fit-content;
+            box-shadow: 0 1px 0.5px rgba(0,0,0,.13);
+            margin-left: 40px;
+        }
+        
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #919191;
+            margin: 0 2px;
+            animation: typing 1.5s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+
+        /* Message Reactions */
+        .message-reaction {
+            position: absolute;
+            bottom: -8px;
+            right: 8px;
+            background: white;
+            border-radius: 10px;
+            padding: 2px 6px;
+            font-size: 12px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            z-index: 5;
+        }
+
+        /* Online Status */
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: #00C853;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            border: 2px solid white;
+        }
+
+        /* Voice Message */
+        .voice-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 150px;
+        }
+
+        /* Message Menu */
+        .message-menu {
+            position: absolute;
+            top: 0;
+            right: -30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 10;
+        }
+
+        .message-container:hover .message-menu {
+            opacity: 1;
+        }
+
+        /* Reply Message */
+        .reply-message {
+            background: rgba(0,0,0,0.05);
+            border-left: 3px solid #00BFA5;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+
+        /* Chat Date Separator */
+        .date-separator {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .date-separator:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .date-separator span {
+            background: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #666;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Message Selection */
+        .message-selected {
+            background: rgba(59, 130, 246, 0.1) !important;
+        }
+
+        /* Chat Input Emoji Picker */
+        .emoji-picker {
+            position: absolute;
+            bottom: 100%;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 10px;
+            width: 300px;
+            height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+        }
+
+        .emoji-picker.active {
+            display: block;
+        }
+
+        /* Chat Info Sidebar */
+        .chat-info-sidebar {
+            position: absolute;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background: white;
+            transition: right 0.3s ease;
+            z-index: 100;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .chat-info-sidebar.active {
+            right: 0;
+        }
+
+        /* Message Forwarding */
+        .forward-message-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .forward-message-modal.active {
+            display: flex;
+        }
+
+        /* Chat Recording */
+        .recording-indicator {
+            animation: recording-pulse 1.5s infinite;
+            color: #f44336;
+        }
+
+        @keyframes recording-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Chat Search */
+        .chat-search-highlight {
+            background: yellow;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        /* Message Seen By */
+        .seen-by {
+            position: absolute;
+            bottom: -18px;
+            right: 0;
+            font-size: 11px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        /* Group Message Features */
+        .group-message-info {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-700">
+
+    <!-- App Container -->
+    <div id="app" class="min-h-screen flex flex-col transition-opacity duration-300">
+        <!-- Navigation -->
+        <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <div class="flex items-center cursor-pointer group" onclick="app.navigate('home')">
+                        <div class="bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-2.5 rounded-xl mr-3 shadow-lg group-hover:shadow-blue-500/30 transition duration-300">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-xl tracking-tight leading-none text-slate-900">Sachin<span class="text-indigo-600">CoderX</span></span>
+                            <span class="text-[10px] text-slate-500 font-medium tracking-wide">EduHub THE FUTURE OF LEARNING</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button id="logoutBtn" onclick="app.logout()" class="hidden text-sm font-medium text-slate-500 hover:text-red-600 transition flex items-center bg-slate-100 hover:bg-red-50 px-4 py-2 rounded-lg">
+                            <i class="fa-solid fa-arrow-right-from-bracket mr-2"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="mainContent" class="flex-grow">
+            <!-- Content injected via JS -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-slate-200 py-10 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <div class="flex justify-center mb-4">
+                    <div class="h-8 w-8 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                </div>
+                <p class="text-slate-500 text-sm mb-2">© 2026 NT and PW Official. All rights reserved.</p>
+                <p class="text-xs font-bold bg-gradient-to-r from-blue-600 to-purple-600 text-transparent bg-clip-text">Made by Sachin_Kumar</p>
+                
+                <!-- Admin Button -->
+                <div class="mt-8 opacity-20 hover:opacity-100 transition duration-300">
+                    <button onclick="app.toggleAdminLogin()" class="text-xs font-bold text-slate-400 hover:text-indigo-600 flex items-center justify-center mx-auto px-3 py-1 rounded-full border border-transparent hover:border-indigo-100 hover:bg-indigo-50 transition">
+                        <i class="fa-solid fa-shield-halved mr-1.5"></i> Admin Access
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="fixed inset-0 z-[100] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 transform transition-all scale-100 border border-white/20">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Admin Panel</h2>
+                    <p class="text-sm text-slate-500">Enter credentials to manage content</p>
+                </div>
+                <button onclick="document.getElementById('adminModal').classList.add('hidden')" class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="app.handleAdminLogin(event)" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Username</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3 top-3 text-slate-400"></i>
+                        <input type="text" id="adminUser" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition bg-slate-50 focus:bg-white" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Password</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-key absolute left-3 top-3 text-slate-400"></i>
+                        <input type="password" id="adminPass" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition bg-slate-50 focus:bg-white" required>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold hover:bg-indigo-600 transition shadow-lg shadow-indigo-500/20 flex items-center justify-center">
+                    Access Dashboard <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Access Modal -->
+    <div id="accessModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500"></div>
+            <div class="text-center mb-8 mt-4">
+                <div class="bg-indigo-50 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner rotate-3 hover:rotate-0 transition duration-500">
+                    <i class="fa-solid fa-lock text-3xl text-indigo-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-900">Restricted Access</h2>
+                <p class="text-slate-500 mt-2 text-sm leading-relaxed">This is a premium batch. Enter your unique access code to unlock full learning material.</p>
+            </div>
+            <form onsubmit="app.handleStudentAccess(event)" class="space-y-6">
+                <div>
+                    <input type="text" id="accessCode" placeholder="ENTER CODE" class="w-full px-4 py-4 text-center text-2xl tracking-[0.2em] font-mono font-bold border-2 border-slate-200 rounded-xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 outline-none transition uppercase placeholder:text-slate-300 text-slate-800" maxlength="10" required>
+                </div>
+                <div id="accessError" class="bg-red-50 text-red-600 p-3 rounded-lg text-sm text-center font-medium hidden flex items-center justify-center">
+                    <i class="fa-solid fa-circle-exclamation mr-2"></i> Invalid or expired code
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-xl font-bold hover:shadow-xl hover:shadow-indigo-500/30 transition transform hover:-translate-y-0.5 active:translate-y-0">
+                    Unlock Batch Now
+                </button>
+            </form>
+            <div class="mt-6 text-center">
+                <p class="text-xs text-slate-400">Need a code? Contact Administrator.</p>
+                <!-- Purchase Message -->
+                <div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                    <p class="text-sm text-amber-800 font-medium">
+                        <i class="fa-solid fa-exclamation-circle mr-2"></i>
+                        Agar batch purchase nahi kiya hai to pehle purchase kare:
+                    </p>
+                    <div class="mt-2 space-y-1 text-xs text-amber-700">
+                        <p><i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp: 8076771718</p>
+                        <p><i class="fa-brands fa-telegram mr-2"></i> Telegram: @Sachin_coderx</p>
+                        <p class="font-bold">₹249 Only - Full Batch Access</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Batch Codes Modal (200 Codes) -->
+    <div id="batchCodesModal" class="fixed inset-0 z-[100] hidden bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl p-8 relative overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500"></div>
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Batch Access Codes</h2>
+                    <p class="text-sm text-slate-500">One-time use codes for batch: <span id="currentBatchName">Aarambh Class 10th 2026</span></p>
+                </div>
+                <button onclick="document.getElementById('batchCodesModal').classList.add('hidden')" 
+                        class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <!-- Batch Selector -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-slate-700 mb-2">Select Batch:</label>
+                <select id="batchSelector" onchange="app.loadBatchCodes()" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                    <!-- Batches will be loaded here -->
+                </select>
+            </div>
+            
+            <div class="mb-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-circle-info text-blue-500 mr-2"></i>
+                        <span class="text-sm text-slate-600">Total: <span id="totalCodesCount">0</span> codes | Used: <span id="usedCodesCount">0</span> | Available: <span id="availableCodesCount">0</span></span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="app.generateNewCodes()" class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-lg hover:bg-green-200 transition">
+                            <i class="fa-solid fa-plus mr-1"></i> Generate More
+                        </button>
+                        <button onclick="app.copyAllCodes()" class="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-lg hover:bg-blue-200 transition">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy All
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="codesContainer" class="flex-grow overflow-y-auto bg-slate-50 rounded-xl p-4">
+                <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
+                    <!-- Codes will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="mt-6 pt-6 border-t border-slate-200">
+                <div class="flex justify-between items-center">
+                    <p class="text-xs text-slate-500">
+                        <i class="fa-solid fa-shield mr-1"></i> Each code can be used only once
+                    </p>
+                    <button onclick="document.getElementById('batchCodesModal').classList.add('hidden')" 
+                            class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-900 transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Button -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <button id="chatToggle" onclick="app.toggleChat()" 
+                class="w-14 h-14 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center group hover:scale-110 pulse-glow">
+            <i class="fa-solid fa-message text-xl"></i>
+            <span id="chatBadge" class="absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden animate-pulse">5</span>
+        </button>
+    </div>
+
+    <!-- WhatsApp Style Chat Container - IMPROVED VERSION -->
+    <div id="chatContainer" class="fixed inset-0 md:inset-auto md:bottom-24 md:right-6 z-50 hidden w-full md:w-[500px] h-full md:h-[700px] md:rounded-2xl">
+        <div class="bg-white md:rounded-2xl shadow-2xl border border-slate-200 flex flex-col h-full overflow-hidden">
+            <!-- Chat Header -->
+            <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white p-4 flex justify-between items-center">
+                <div class="flex items-center">
+                    <button onclick="app.toggleChat()" class="md:hidden w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center mr-3">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div class="relative">
+                        <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mr-3 overflow-hidden">
+                            <i class="fa-solid fa-users text-xl"></i>
+                            <div class="online-dot"></div>
+                        </div>
+                    </div>
+                    <div class="cursor-pointer" onclick="app.toggleChatInfo()">
+                        <h3 class="font-bold text-lg">Study Group</h3>
+                        <div class="flex items-center text-emerald-100 text-sm">
+                            <div class="w-2 h-2 bg-green-300 rounded-full mr-1 animate-pulse"></div>
+                            <span id="onlineCount">48</span> online • 
+                            <i class="fa-solid fa-lock ml-2 text-xs"></i> End-to-end encrypted
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button onclick="app.toggleChatSearch()" class="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center transition">
+                        <i class="fa-solid fa-search"></i>
+                    </button>
+                    <button onclick="app.toggleChatMenu()" class="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center transition">
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </button>
+                    <button onclick="app.toggleChat()" class="hidden md:flex w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Search Bar -->
+            <div id="chatSearchBar" class="hidden p-3 bg-emerald-50 border-b">
+                <div class="relative">
+                    <input type="text" id="chatSearchInput" placeholder="Search messages..." 
+                           class="w-full pl-10 pr-4 py-2 border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <i class="fa-solid fa-search absolute left-3 top-3 text-emerald-400"></i>
+                    <button onclick="app.toggleChatSearch()" class="absolute right-3 top-3 text-emerald-400">
+                        <i class="fa-solid fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="flex-grow p-4 overflow-y-auto bg-[url('https://raw.githubusercontent.com/ahmedhosna95/upload_upload_upload/13b71b18d3e1eea56325a5b8d6a7bc6c59f1b9e1/pattern.svg')] bg-emerald-50/50">
+                <!-- System Message -->
+                <div class="date-separator">
+                    <span>Today</span>
+                </div>
+                
+                <!-- Welcome Message -->
+                <div class="message-container flex justify-start mb-4">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold mr-3 relative">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <div class="online-dot"></div>
+                    </div>
+                    <div class="relative whatsapp-message">
+                        <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-slate-100">
+                            <div class="group-message-info">
+                                <span class="font-bold text-slate-700">NT & PW Bot</span>
+                                <span class="text-xs">10:30 AM</span>
+                            </div>
+                            <p class="text-sm text-slate-800">Welcome to NT & PW Study Group! 🚀 Feel free to ask questions, share notes, and help each other. This chat is end-to-end encrypted.</p>
+                            <div class="mt-2 flex items-center text-xs text-slate-500">
+                                <i class="fa-solid fa-lock mr-1"></i> Encrypted • 
+                                <i class="fa-solid fa-eye ml-2 mr-1"></i> Seen by 48
+                            </div>
+                        </div>
+                        <div class="message-tail left"></div>
+                        
+                        <!-- Message Menu -->
+                        <div class="message-menu">
+                            <button onclick="app.replyToMessage('msg1')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">
+                                <i class="fa-solid fa-reply text-slate-600"></i>
+                            </button>
+                            <button onclick="app.forwardMessage('msg1')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">
+                                <i class="fa-solid fa-share text-slate-600"></i>
+                            </button>
+                            <button onclick="app.reactToMessage('msg1')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">
+                                <i class="fa-regular fa-face-smile text-slate-600"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Messages will be loaded here -->
+            </div>
+            
+            <!-- Reply Preview -->
+            <div id="replyPreview" class="hidden border-t border-slate-200 bg-slate-50 p-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center mr-2">
+                            <i class="fa-solid fa-reply text-xs text-emerald-600"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-700">Replying to <span id="replyToUser">User</span></div>
+                            <div id="replyPreviewText" class="text-xs text-slate-500 truncate w-64"></div>
+                        </div>
+                    </div>
+                    <button onclick="app.cancelReply()" class="text-slate-400 hover:text-slate-600">
+                        <i class="fa-solid fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Typing Indicator -->
+            <div id="typingIndicator" class="hidden px-4 py-3">
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <span class="text-xs text-slate-600 ml-2" id="typingUser">Someone is typing...</span>
+                </div>
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="p-3 border-t border-slate-200 bg-white relative">
+                <!-- Emoji Picker -->
+                <div id="emojiPicker" class="emoji-picker">
+                    <div class="flex justify-between mb-3">
+                        <h4 class="font-bold text-slate-700">Emoji</h4>
+                        <button onclick="app.toggleEmojiPicker()" class="text-slate-400">
+                            <i class="fa-solid fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-8 gap-2">
+                        <button onclick="app.addEmoji('😀')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">😀</button>
+                        <button onclick="app.addEmoji('😂')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">😂</button>
+                        <button onclick="app.addEmoji('🥺')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">🥺</button>
+                        <button onclick="app.addEmoji('😎')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">😎</button>
+                        <button onclick="app.addEmoji('🤔')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">🤔</button>
+                        <button onclick="app.addEmoji('👍')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">👍</button>
+                        <button onclick="app.addEmoji('👏')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">👏</button>
+                        <button onclick="app.addEmoji('🎉')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">🎉</button>
+                        <button onclick="app.addEmoji('❤️')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">❤️</button>
+                        <button onclick="app.addEmoji('🔥')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">🔥</button>
+                        <button onclick="app.addEmoji('⭐')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">⭐</button>
+                        <button onclick="app.addEmoji('💯')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">💯</button>
+                        <button onclick="app.addEmoji('📚')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">📚</button>
+                        <button onclick="app.addEmoji('✏️')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">✏️</button>
+                        <button onclick="app.addEmoji('📖')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">📖</button>
+                        <button onclick="app.addEmoji('🎓')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">🎓</button>
+                        <button onclick="app.addEmoji('🚀')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center">🚀</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Left Actions -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="app.toggleEmojiPicker()" class="w-10 h-10 rounded-full hover:bg-slate-100 flex items-center justify-center transition">
+                            <i class="fa-regular fa-face-smile text-slate-500"></i>
+                        </button>
+                        <button onclick="app.toggleAttachmentMenu()" class="w-10 h-10 rounded-full hover:bg-slate-100 flex items-center justify-center transition">
+                            <i class="fa-solid fa-paperclip text-slate-500"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Message Input -->
+                    <div class="flex-grow relative">
+                        <textarea id="chatInput" placeholder="Type a message..." 
+                               class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none resize-none hide-scrollbar bg-white"
+                               rows="1"
+                               oninput="app.autoResizeTextarea(this)"
+                               onkeydown="app.handleChatKeydown(event)"></textarea>
+                        <div id="recordingIndicator" class="hidden absolute left-4 top-3 text-red-500">
+                            <i class="fa-solid fa-circle recording-indicator"></i>
+                            <span class="ml-2 text-sm">Recording...</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Actions -->
+                    <div class="flex items-center gap-2">
+                        <button id="voiceButton" onclick="app.toggleVoiceRecording()" 
+                                class="w-10 h-10 rounded-full hover:bg-slate-100 flex items-center justify-center transition">
+                            <i class="fa-solid fa-microphone text-slate-500"></i>
+                        </button>
+                        <button onclick="app.sendChatMessage()" 
+                                class="w-10 h-10 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 text-white hover:shadow-lg transition flex items-center justify-center">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Attachment Menu -->
+                <div id="attachmentMenu" class="absolute bottom-full left-0 mb-2 bg-white rounded-xl shadow-xl border p-3 hidden w-64">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="app.sendAttachment('document')" class="p-3 hover:bg-slate-50 rounded-lg flex flex-col items-center">
+                            <i class="fa-solid fa-file text-blue-500 text-xl mb-2"></i>
+                            <span class="text-xs font-medium">Document</span>
+                        </button>
+                        <button onclick="app.sendAttachment('image')" class="p-3 hover:bg-slate-50 rounded-lg flex flex-col items-center">
+                            <i class="fa-solid fa-image text-green-500 text-xl mb-2"></i>
+                            <span class="text-xs font-medium">Photo</span>
+                        </button>
+                        <button onclick="app.sendAttachment('camera')" class="p-3 hover:bg-slate-50 rounded-lg flex flex-col items-center">
+                            <i class="fa-solid fa-camera text-purple-500 text-xl mb-2"></i>
+                            <span class="text-xs font-medium">Camera</span>
+                        </button>
+                        <button onclick="app.sendAttachment('contact')" class="p-3 hover:bg-slate-50 rounded-lg flex flex-col items-center">
+                            <i class="fa-solid fa-address-book text-amber-500 text-xl mb-2"></i>
+                            <span class="text-xs font-medium">Contact</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-400 mt-2 text-center">
+                    <i class="fa-solid fa-lock mr-1"></i> Messages are end-to-end encrypted • 
+                    <i class="fa-solid fa-clock ml-2 mr-1"></i> Disappears in 24h
+                </p>
+            </div>
+        </div>
+
+        <!-- Chat Info Sidebar -->
+        <div id="chatInfoSidebar" class="chat-info-sidebar">
+            <div class="p-4 bg-emerald-600 text-white">
+                <button onclick="app.toggleChatInfo()" class="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div class="text-center">
+                    <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Study Group</h3>
+                    <p class="text-emerald-100 text-sm">NT & PW Official Group</p>
+                </div>
+            </div>
+            <div class="p-4 space-y-6">
+                <div>
+                    <h4 class="font-bold text-slate-700 mb-3">Group Info</h4>
+                    <div class="space-y-2">
+                        <div class="flex items-center p-2 hover:bg-slate-50 rounded-lg">
+                            <i class="fa-solid fa-user-group text-emerald-500 w-8"></i>
+                            <div>
+                                <div class="font-medium">48 participants</div>
+                                <div class="text-xs text-slate-500">Tap to view all</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-2 hover:bg-slate-50 rounded-lg">
+                            <i class="fa-solid fa-lock text-emerald-500 w-8"></i>
+                            <div>
+                                <div class="font-medium">End-to-end encrypted</div>
+                                <div class="text-xs text-slate-500">Messages secured</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-700 mb-3">Media, Links & Docs</h4>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="aspect-square bg-slate-100 rounded-lg"></div>
+                        <div class="aspect-square bg-slate-100 rounded-lg"></div>
+                        <div class="aspect-square bg-slate-100 rounded-lg"></div>
+                        <div class="aspect-square bg-slate-100 rounded-lg"></div>
+                        <div class="aspect-square bg-slate-100 rounded-lg"></div>
+                        <div class="aspect-square bg-slate-100 rounded-lg"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-700 mb-3">Group Settings</h4>
+                    <div class="space-y-1">
+                        <button class="w-full text-left p-3 hover:bg-slate-50 rounded-lg flex items-center">
+                            <i class="fa-solid fa-bell text-emerald-500 w-8"></i>
+                            <div class="flex-grow">Mute notifications</div>
+                            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-slate-50 rounded-lg flex items-center">
+                            <i class="fa-solid fa-star text-emerald-500 w-8"></i>
+                            <div class="flex-grow">Starred messages</div>
+                            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-slate-50 rounded-lg flex items-center">
+                            <i class="fa-solid fa-paintbrush text-emerald-500 w-8"></i>
+                            <div class="flex-grow">Chat wallpaper</div>
+                            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                        </button>
+                        <button class="w-full text-left p-3 hover:bg-slate-50 rounded-lg flex items-center text-red-600">
+                            <i class="fa-solid fa-right-from-bracket text-red-500 w-8"></i>
+                            <div class="flex-grow">Exit group</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forward Message Modal -->
+    <div id="forwardModal" class="forward-message-modal">
+        <div class="bg-white rounded-2xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold mb-4">Forward Message</h3>
+            <div class="max-h-96 overflow-y-auto mb-4">
+                <div class="space-y-2">
+                    <div class="flex items-center p-3 hover:bg-slate-50 rounded-lg cursor-pointer">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center mr-3">
+                            <i class="fa-solid fa-user text-emerald-600"></i>
+                        </div>
+                        <div>
+                            <div class="font-medium">John (Physics)</div>
+                            <div class="text-xs text-slate-500">Online</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 hover:bg-slate-50 rounded-lg cursor-pointer">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                            <i class="fa-solid fa-user-group text-blue-600"></i>
+                        </div>
+                        <div>
+                            <div class="font-medium">Math Group</div>
+                            <div class="text-xs text-slate-500">12 participants</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="app.closeForwardModal()" class="flex-1 py-2 text-slate-500 hover:bg-slate-100 rounded-lg">Cancel</button>
+                <button onclick="app.confirmForward()" class="flex-1 py-2 bg-emerald-600 text-white rounded-lg">Forward</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modals (Create Batch, Subject, Chapter, Content) -->
+    <div id="createBatchModal" class="fixed inset-0 z-[110] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold mb-4">Create New Batch</h3>
+            <form onsubmit="app.handleCreateBatch(event)" class="space-y-4">
+                <input id="newBatchName" placeholder="Batch Name (e.g. Topper 2027)" class="w-full px-4 py-2 border rounded-lg" required>
+                <textarea id="newBatchDesc" placeholder="Description" class="w-full px-4 py-2 border rounded-lg" required></textarea>
+                <input id="newBatchImg" placeholder="Image URL (Optional)" class="w-full px-4 py-2 border rounded-lg">
+                <div class="flex gap-2">
+                    <button type="button" onclick="app.toggleModal('createBatchModal')" class="flex-1 py-2 text-slate-500 hover:bg-slate-100 rounded-lg">Cancel</button>
+                    <button type="submit" class="flex-1 py-2 bg-slate-900 text-white rounded-lg">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="createSubjectModal" class="fixed inset-0 z-[110] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold mb-4">Add Subject</h3>
+            <form onsubmit="app.handleCreateSubject(event)" class="space-y-4">
+                <select id="subBatchSelect" class="w-full px-4 py-2 border rounded-lg" required>
+                    <!-- Batches loaded dynamically -->
+                </select>
+                <input id="newSubjectName" placeholder="Subject Name (e.g. Physics)" class="w-full px-4 py-2 border rounded-lg" required>
+                <input id="newSubjectIcon" placeholder="FontAwesome Icon (e.g. fa-atom)" class="w-full px-4 py-2 border rounded-lg">
+                <div class="flex gap-2">
+                    <button type="button" onclick="app.toggleModal('createSubjectModal')" class="flex-1 py-2 text-slate-500 hover:bg-slate-100 rounded-lg">Cancel</button>
+                    <button type="submit" class="flex-1 py-2 bg-indigo-600 text-white rounded-lg">Add Subject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="createChapterModal" class="fixed inset-0 z-[110] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold mb-4">Add Chapter</h3>
+            <form onsubmit="app.handleCreateChapter(event)" class="space-y-4">
+                <select id="chapBatchSelect" class="w-full px-4 py-2 border rounded-lg" onchange="app.updateAdminSelects('chap')" required>
+                    <option value="">Select Batch</option>
+                    <!-- Batches loaded dynamically -->
+                </select>
+                <select id="chapSubjectSelect" class="w-full px-4 py-2 border rounded-lg" required>
+                    <option value="">Select Subject First</option>
+                </select>
+                <input id="newChapterName" placeholder="Chapter Name" class="w-full px-4 py-2 border rounded-lg" required>
+                <div class="flex gap-2">
+                    <button type="button" onclick="app.toggleModal('createChapterModal')" class="flex-1 py-2 text-slate-500 hover:bg-slate-100 rounded-lg">Cancel</button>
+                    <button type="submit" class="flex-1 py-2 bg-purple-600 text-white rounded-lg">Add Chapter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="addContentModal" class="fixed inset-0 z-[110] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
+            <h3 class="text-xl font-bold mb-4">Add Content</h3>
+            <form onsubmit="app.handleAddLecture(event)" class="space-y-4">
+                <select id="conBatchSelect" class="w-full px-4 py-2 border rounded-lg" onchange="app.updateAdminSelects('con')" required>
+                    <option value="">Select Batch</option>
+                    <!-- Batches loaded dynamically -->
+                </select>
+                <select id="conSubjectSelect" class="w-full px-4 py-2 border rounded-lg" onchange="app.updateAdminSelects('conSub')" required>
+                    <option value="">Select Subject First</option>
+                </select>
+                <select id="conChapterSelect" class="w-full px-4 py-2 border rounded-lg" required>
+                    <option value="">Select Chapter First</option>
+                </select>
+                
+                <div class="border-t pt-4 mt-4">
+                    <select id="conType" class="w-full px-4 py-2 border rounded-lg mb-4 bg-slate-50">
+                        <option value="hls">Video (HLS / m3u8)</option>
+                        <option value="youtube">Video (YouTube)</option>
+                        <option value="note">PDF Note / Link</option>
+                        <option value="dpp">DPP / Practice Sheet</option>
+                    </select>
+                    <input id="conTitle" placeholder="Title (e.g. Lecture 1)" class="w-full px-4 py-2 border rounded-lg mb-4" required>
+                    <input id="conUrl" placeholder="URL Link" class="w-full px-4 py-2 border rounded-lg" required>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="app.toggleModal('addContentModal')" class="flex-1 py-2 text-slate-500 hover:bg-slate-100 rounded-lg">Cancel</button>
+                    <button type="submit" class="flex-1 py-2 bg-green-600 text-white rounded-lg">Add Content</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Remove Content Modal -->
+    <div id="removeModal" class="fixed inset-0 z-[110] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <!-- This will be generated dynamically -->
+    </div>
+
+    <script>
+        // Initial Data Structure
+        const INITIAL_DATA = {
+            batches: [
+                {
+                    id: 'b1',
+                    name: 'Aarambh Class 10th 2026',
+                    description: 'The ultimate preparation journey for Class 10th Boards. Science, Maths, SST, English & Hindi.',
+                    image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80',
+                    subjects: [
+                        {
+                            id: 's1',
+                            name: 'Science',
+                            icon: 'fa-flask',
+                            color: 'text-blue-600',
+                            bg: 'bg-blue-50',
+                            chapters: [
+                                {
+                                    id: 'c1',
+                                    name: 'Chemical Reactions & Equations',
+                                    lectures: [
+                                        { id: 'l1', title: 'Lecture 1: Introduction to Reactions', type: 'youtube', url: 'https://www.youtube.com/embed/TRS7cu_n108' },
+                                        { id: 'l2', title: 'Lecture 2: Chemical Equations', type: 'hls', url: 'https://d1qcficr3lu37x.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4352723/174480784354101097666/index_5.m3u8' },
+                                        { id: 'l3', title: 'Lecture 3: Types of Reactions I', type: 'hls', url: 'https://d1qcficr3lu37x.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4353809/174489432994287880624/index_4.m3u8' },
+                                        { id: 'l4', title: 'Lecture 4: Types of Reactions II', type: 'hls', url: 'https://d1qcficr3lu37x.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4354717/174498038229378296383/index_4.m3u8' },
+                                        { id: 'l5', title: 'Lecture 5: Oxidation & Reduction', type: 'hls', url: 'https://d1qcficr3lu37x.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4358838/174541230763428296383/index_4.m3u8' },
+                                        { id: 'l6', title: 'Lecture 6: Corrosion & Rancidity', type: 'hls', url: 'https://d1qcficr3lu37x.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4359955/174549890921018296383/index_4.m3u8' },
+                                        { id: 'l7', title: 'Lecture 7: Balancing Equations', type: 'hls', url: 'https://d1qcficr3lu37x.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4361147/174558535223448296383/index_4.m3u8' },
+                                        { id: 'l8', title: 'Lecture 8: NCERT Solutions', type: 'hls', url: 'https://d1qcficr3lu37x.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4362037/174567339728038296383/index_4.m3u8' }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            // Batch-wise unique codes system
+            validTokens: {},
+            usedTokens: [],
+            // Track which batch each code belongs to
+            batchCodes: {},
+            // Track code status
+            codeStatus: {},
+            // Chat messages
+            chatMessages: []
+        };
+
+        // Generate 200 unique codes for each batch with batch prefix
+        function generateBatchCodes() {
+            INITIAL_DATA.batches.forEach(batch => {
+                const codes = [];
+                for (let i = 0; i < 200; i++) {
+                    let code;
+                    do {
+                        // Format: B{id}_{random6chars} e.g., B1_AB12CD
+                        const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
+                        code = `${batch.id.toUpperCase()}_${randomPart}`;
+                    } while (codes.includes(code) || INITIAL_DATA.batchCodes[code]);
+                    codes.push(code);
+                    INITIAL_DATA.batchCodes[code] = batch.id;
+                    INITIAL_DATA.codeStatus[code] = 'available';
+                }
+                INITIAL_DATA.validTokens[batch.id] = codes;
+            });
+        }
+        generateBatchCodes();
+
+        // Application State Management
+        class App {
+            constructor() {
+                this.state = JSON.parse(localStorage.getItem('NT & PW Data')) || INITIAL_DATA;
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+                this.currentView = 'home';
+                this.selectedBatch = null;
+                this.selectedSubject = null;
+                this.selectedChapter = null;
+                this.selectedLecture = null;
+                this.chatOpen = false;
+                this.chatInfoOpen = false;
+                this.emojiPickerOpen = false;
+                this.recordingVoice = false;
+                this.recordingStartTime = null;
+                this.replyingTo = null;
+                
+                // Generate persistent user ID
+                let userId = localStorage.getItem('chatUserId');
+                if (!userId) {
+                    userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                    localStorage.setItem('chatUserId', userId);
+                }
+                this.userId = userId;
+                
+                // Get or create user profile
+                let userProfile = JSON.parse(localStorage.getItem('chatUserProfile_' + userId));
+                if (!userProfile) {
+                    const names = ['Physics Pro', 'Math Wizard', 'Chemistry Expert', 'Bio Genius', 'Science Lover', 'Study Buddy'];
+                    const name = names[Math.floor(Math.random() * names.length)] + ' ' + Math.floor(Math.random() * 100);
+                    userProfile = {
+                        name: name,
+                        avatar: this.generateRandomAvatar(),
+                        lastSeen: Date.now(),
+                        online: true
+                    };
+                    localStorage.setItem('chatUserProfile_' + userId, JSON.stringify(userProfile));
+                }
+                this.userProfile = userProfile;
+                
+                this.init();
+            }
+
+            generateRandomAvatar() {
+                const colors = ['bg-emerald-100', 'bg-blue-100', 'bg-purple-100', 'bg-amber-100', 'bg-pink-100'];
+                const textColors = ['text-emerald-600', 'text-blue-600', 'text-purple-600', 'text-amber-600', 'text-pink-600'];
+                const index = Math.floor(Math.random() * colors.length);
+                return {
+                    bg: colors[index],
+                    text: textColors[index],
+                    initials: this.userProfile?.name?.substring(0, 2).toUpperCase() || 'SU'
+                };
+            }
+
+            saveState() {
+                localStorage.setItem('NT & PW Data', JSON.stringify(this.state));
+            }
+
+            init() {
+                this.render();
+                
+                // Keyboard Shortcut for Admin (Ctrl + Shift + A)
+                document.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                        e.preventDefault();
+                        this.toggleAdminLogin();
+                    }
+                });
+
+                if (this.currentUser === 'admin') {
+                    this.navigate('adminDashboard');
+                }
+
+                // Load chat messages from local storage
+                this.loadChatMessages();
+                
+                // Set random online count
+                document.getElementById('onlineCount').textContent = Math.floor(Math.random() * 30) + 20;
+                
+                // Add Enter key listener for chat
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey && document.getElementById('chatInput') && 
+                        document.getElementById('chatInput') === document.activeElement) {
+                        e.preventDefault();
+                        this.sendChatMessage();
+                    }
+                });
+            }
+
+            navigate(view, data = null) {
+                this.currentView = view;
+                if (data) {
+                    if (data.batchId) this.selectedBatch = this.state.batches.find(b => b.id === data.batchId);
+                    if (data.subjectId) this.selectedSubject = this.selectedBatch.subjects.find(s => s.id === data.subjectId);
+                    if (data.chapterId) this.selectedChapter = this.selectedSubject.chapters.find(c => c.id === data.chapterId);
+                    if (data.lectureId) this.selectedLecture = this.selectedChapter.lectures.find(l => l.id === data.lectureId);
+                }
+                window.scrollTo(0, 0);
+                this.render();
+            }
+
+            render() {
+                const main = document.getElementById('mainContent');
+                const logoutBtn = document.getElementById('logoutBtn');
+                
+                if (this.currentUser) {
+                    logoutBtn.classList.remove('hidden');
+                    logoutBtn.innerHTML = `<i class="fa-solid fa-arrow-right-from-bracket mr-2"></i> ${this.currentUser === 'admin' ? 'Exit Admin' : 'Logout'}`;
+                } else {
+                    logoutBtn.classList.add('hidden');
+                }
+
+                main.innerHTML = '';
+
+                switch(this.currentView) {
+                    case 'home':
+                        main.innerHTML = this.renderHome();
+                        break;
+                    case 'batch':
+                        if (!this.checkAccess()) return;
+                        main.innerHTML = this.renderBatchView();
+                        break;
+                    case 'player':
+                        if (!this.checkAccess()) return;
+                        main.innerHTML = this.renderPlayerView();
+                        this.initPlayer();
+                        break;
+                    case 'adminDashboard':
+                        if (this.currentUser !== 'admin') {
+                            this.navigate('home');
+                            return;
+                        }
+                        main.innerHTML = this.renderAdminDashboard();
+                        break;
+                }
+            }
+
+            checkAccess() {
+                if (this.currentUser === 'admin') return true;
+                if (this.currentUser === 'student') return true;
+                
+                document.getElementById('accessModal').classList.remove('hidden');
+                return false;
+            }
+
+            renderHome() {
+                return `
+                    <div class="relative bg-white overflow-hidden hero-gradient">
+                        <div class="max-w-7xl mx-auto">
+                            <div class="relative z-10 pb-8 bg-transparent sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
+                                <main class="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
+                                    <div class="sm:text-center lg:text-left">
+                                        <div class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-semibold tracking-wide uppercase mb-6">
+                                            <span class="w-2 h-2 bg-indigo-600 rounded-full mr-2 animate-pulse"></span> Admissions Open 2026
+                                        </div>
+                                        <h1 class="text-4xl tracking-tight font-extrabold text-slate-900 sm:text-5xl md:text-6xl mb-6">
+                                            <span class="block xl:inline">Unlock Your Full Potential</span>
+                                            <span class="block gradient-text mt-2">NT & PW </span>
+                                        </h1>
+                                        <p class="mt-4 text-base text-slate-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0 leading-relaxed">
+                                            Experience India's most advanced learning platform tailored for Class 10th students. High-quality lectures, daily practice, and expert guidance.
+                                        </p>
+                                        <div class="mt-8 sm:mt-12">
+                                            <button onclick="document.getElementById('batchesSection').scrollIntoView({behavior: 'smooth'})" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-slate-900 hover:bg-slate-800 md:py-4 md:text-lg md:px-10 transition shadow-xl shadow-slate-900/20">
+                                                Explore Batches <i class="fa-solid fa-arrow-down ml-2"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </main>
+                            </div>
+                        </div>
+                        <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+                            <div class="h-56 w-full sm:h-72 md:h-96 lg:w-full lg:h-full relative overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-r from-white via-white/20 to-transparent z-10 lg:via-transparent"></div>
+                                <img class="h-full w-full object-cover transform hover:scale-105 transition duration-[2s]" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Student learning">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="batchesSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                        <div class="text-center mb-16">
+                            <h2 class="text-base text-indigo-600 font-semibold tracking-wide uppercase">Our Programs</h2>
+                            <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">Featured Batches for 2026</p>
+                            <p class="mt-4 max-w-2xl text-xl text-slate-500 mx-auto">Choose the right path for your academic success.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                            ${this.state.batches.map(batch => `
+                                <div class="group bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden card-hover cursor-pointer flex flex-col h-full" onclick="app.openBatch('${batch.id}')">
+                                    <div class="h-52 overflow-hidden relative">
+                                        <img src="${batch.image}" alt="${batch.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                                        <div class="absolute top-4 right-4">
+                                            <span class="bg-white/90 backdrop-blur text-slate-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                                                <i class="fa-solid fa-star text-yellow-500 mr-1"></i> Premium
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="p-8 flex flex-col flex-grow">
+                                        <h3 class="text-2xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition">${batch.name}</h3>
+                                        <p class="text-slate-500 mb-6 text-sm leading-relaxed flex-grow">${batch.description}</p>
+                                        
+                                        <div class="flex items-center justify-between pt-6 border-t border-slate-100">
+                                            <div class="flex items-center text-slate-500 text-sm font-medium">
+                                                <i class="fa-solid fa-layer-group mr-2 text-indigo-500"></i> ${batch.subjects.length} Subjects
+                                            </div>
+                                            <span class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-900 group-hover:bg-indigo-600 group-hover:text-white transition duration-300">
+                                                <i class="fa-solid fa-arrow-right"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                            
+                            <!-- Coming Soon Placeholder if fewer batches -->
+                            ${this.state.batches.length < 3 ? `
+                            <div class="bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center p-8 text-center min-h-[400px]">
+                                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-4 text-slate-400">
+                                    <i class="fa-solid fa-rocket text-2xl"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-500">More Batches Coming Soon</h3>
+                                <p class="text-sm text-slate-400 mt-2">Stay tuned for new courses.</p>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderBatchView() {
+                if (!this.selectedBatch) return '';
+                return `
+                    <div class="bg-slate-900 text-white relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900 to-slate-900 opacity-90"></div>
+                         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
+                            <button onclick="app.navigate('home')" class="mb-8 text-slate-300 hover:text-white transition flex items-center text-sm font-medium bg-white/10 w-fit px-4 py-2 rounded-full backdrop-blur-sm">
+                                <i class="fa-solid fa-arrow-left mr-2"></i> Back to Home
+                            </button>
+                            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                                <div>
+                                    <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">${this.selectedBatch.name}</h1>
+                                    <p class="text-lg text-indigo-200 max-w-2xl">${this.selectedBatch.description}</p>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 hidden md:block">
+                                    <div class="text-center">
+                                        <p class="text-xs text-indigo-200 uppercase tracking-wider">Access Status</p>
+                                        <p class="text-green-400 font-bold flex items-center justify-center mt-1"><i class="fa-solid fa-check-circle mr-2"></i> Active</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 -mt-8 relative z-20">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            ${this.selectedBatch.subjects.map(subject => `
+                                <div onclick="app.toggleSubject('${subject.id}')" class="${this.selectedSubject && this.selectedSubject.id === subject.id ? 'ring-2 ring-indigo-500 transform -translate-y-2' : ''} bg-white p-6 rounded-2xl shadow-lg border border-slate-100 hover:shadow-xl transition cursor-pointer group h-full flex flex-col items-center text-center">
+                                    <div class="w-16 h-16 ${subject.bg || 'bg-indigo-50'} rounded-2xl flex items-center justify-center mb-4 ${subject.color || 'text-indigo-600'} text-2xl group-hover:scale-110 transition duration-300 shadow-sm">
+                                        <i class="fa-solid ${subject.icon || 'fa-book'}"></i>
+                                    </div>
+                                    <h3 class="font-bold text-lg text-slate-900 group-hover:text-indigo-600 transition">${subject.name}</h3>
+                                    <p class="text-sm text-slate-500 mt-2">${subject.chapters.length} Chapters</p>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div id="chaptersContainer" class="mt-12 animate-fade-in">
+                            ${this.selectedSubject ? this.renderChapters() : `
+                                <div class="text-center py-20 bg-white rounded-3xl border border-dashed border-slate-300">
+                                    <i class="fa-solid fa-hand-pointer text-4xl text-slate-300 mb-4 animate-bounce"></i>
+                                    <h3 class="text-xl font-medium text-slate-500">Select a subject to view chapters</h3>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderChapters() {
+                return `
+                    <div class="flex items-center justify-between mb-8">
+                        <h3 class="text-2xl font-bold text-slate-900 flex items-center">
+                            <span class="bg-indigo-100 text-indigo-700 p-2 rounded-lg mr-3 text-lg"><i class="fa-solid fa-list-ul"></i></span>
+                            <span class="text-indigo-600 mr-2">${this.selectedSubject.name}</span> Syllabus
+                        </h3>
+                    </div>
+                    <div class="space-y-6">
+                        ${this.selectedSubject.chapters.length === 0 ? '<p class="text-slate-500 italic">No chapters added yet.</p>' : ''}
+                        ${this.selectedSubject.chapters.map(chapter => `
+                            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition">
+                                <div class="p-5 bg-gradient-to-r from-slate-50 to-white border-b border-slate-100 flex justify-between items-center cursor-pointer" onclick="app.toggleChapter('${chapter.id}')">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold mr-4">
+                                            ${chapter.lectures.length}
+                                        </div>
+                                        <h4 class="font-bold text-lg text-slate-800">${chapter.name}</h4>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-down text-slate-400 transform transition duration-300 ${this.selectedChapter && this.selectedChapter.id === chapter.id ? 'rotate-180' : ''}"></i>
+                                </div>
+                                <div id="chap-${chapter.id}" class="${this.selectedChapter && this.selectedChapter.id === chapter.id ? '' : 'hidden'} p-6 bg-white">
+                                    ${chapter.lectures.length === 0 ? '<p class="text-sm text-slate-400 pl-2">Content coming soon...</p>' : ''}
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                        ${chapter.lectures.map(lecture => {
+                                            const isVideo = lecture.type === 'youtube' || lecture.type === 'hls';
+                                            let icon, colorClass, typeLabel;
+                                            
+                                            if (isVideo) {
+                                                icon = 'fa-play';
+                                                colorClass = 'bg-blue-100 text-blue-600';
+                                                typeLabel = 'Video Lecture';
+                                            } else if (lecture.type === 'dpp') {
+                                                icon = 'fa-pen-to-square';
+                                                colorClass = 'bg-orange-100 text-orange-600';
+                                                typeLabel = 'Practice Problem';
+                                            } else {
+                                                icon = 'fa-file-pdf';
+                                                colorClass = 'bg-red-100 text-red-600';
+                                                typeLabel = 'Notes / PDF';
+                                            }
+
+                                            const clickAction = isVideo 
+                                                ? `app.playLecture('${this.selectedBatch.id}', '${this.selectedSubject.id}', '${chapter.id}', '${lecture.id}')`
+                                                : `window.open('${lecture.url}', '_blank')`;
+                                                
+                                            return `
+                                            <div onclick="${clickAction}" class="flex items-start p-4 rounded-xl bg-slate-50 hover:bg-white border border-transparent hover:border-indigo-200 cursor-pointer transition group shadow-sm hover:shadow-md">
+                                                <div class="flex-shrink-0 w-12 h-12 ${colorClass} rounded-full flex items-center justify-center mt-1 group-hover:scale-110 transition shadow-inner">
+                                                    <i class="fa-solid ${icon} text-sm"></i>
+                                                </div>
+                                                <div class="ml-4">
+                                                    <p class="text-sm font-bold text-slate-800 group-hover:text-indigo-600 line-clamp-2 leading-snug">${lecture.title}</p>
+                                                    <div class="flex items-center mt-2">
+                                                        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 bg-slate-200 px-2 py-0.5 rounded">${typeLabel}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        `}).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            renderPlayerView() {
+                if (!this.selectedLecture) return '';
+                return `
+                    <div class="flex flex-col lg:flex-row h-screen lg:h-[calc(100vh-64px)] overflow-hidden bg-slate-900">
+                        <!-- Video Area -->
+                        <div class="flex-grow flex flex-col relative h-[40vh] lg:h-full bg-black">
+                             <div class="absolute top-4 left-4 z-10">
+                                <button onclick="app.navigate('batch', {batchId: '${this.selectedBatch.id}'})" class="bg-white/10 text-white px-4 py-2 rounded-full backdrop-blur-md hover:bg-white/20 transition text-sm font-medium flex items-center border border-white/10">
+                                    <i class="fa-solid fa-arrow-left mr-2"></i> <span class="hidden sm:inline">Return to Batch</span>
+                                </button>
+                            </div>
+                            <div class="w-full h-full flex items-center justify-center">
+                                <div class="w-full h-full relative group">
+                                    <video id="videoPlayer" controls class="w-full h-full object-contain"></video>
+                                    <iframe id="iframePlayer" class="w-full h-full hidden" allowfullscreen></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sidebar Playlist -->
+                        <div class="w-full lg:w-96 bg-white border-l border-slate-800 overflow-hidden flex flex-col h-[60vh] lg:h-full z-20 shadow-2xl">
+                            <div class="p-5 border-b border-slate-100 bg-slate-50">
+                                <h3 class="font-bold text-slate-900 text-lg leading-tight">${this.selectedChapter.name}</h3>
+                                <div class="mt-2 flex items-center text-xs text-slate-500">
+                                    <span class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded mr-2 font-bold">PLAYING</span>
+                                    ${this.selectedLecture.title}
+                                </div>
+                            </div>
+                            <div class="flex-grow overflow-y-auto p-3 space-y-2">
+                                ${this.selectedChapter.lectures.map((lecture, idx) => {
+                                    const isVideo = lecture.type === 'youtube' || lecture.type === 'hls';
+                                    const action = isVideo 
+                                        ? `app.playLecture('${this.selectedBatch.id}', '${this.selectedSubject.id}', '${this.selectedChapter.id}', '${lecture.id}')`
+                                        : `window.open('${lecture.url}', '_blank')`;
+                                    
+                                    const isSelected = this.selectedLecture && this.selectedLecture.id === lecture.id;
+                                    
+                                    let icon = isVideo ? 'fa-circle-play' : (lecture.type === 'dpp' ? 'fa-file-pen' : 'fa-file-lines');
+                                    let typeColor = isVideo ? 'text-blue-500' : (lecture.type === 'dpp' ? 'text-orange-500' : 'text-red-500');
+
+                                    return `
+                                    <div onclick="${action}" 
+                                        class="p-3 rounded-xl cursor-pointer transition flex items-start ${isSelected ? 'bg-slate-900 text-white shadow-lg transform scale-[1.02]' : 'hover:bg-slate-100 text-slate-700 border border-transparent hover:border-slate-200'}">
+                                        <div class="mt-1 mr-3 text-sm ${isSelected ? 'text-indigo-400' : 'text-slate-400'} font-mono">${String(idx + 1).padStart(2, '0')}</div>
+                                        <div class="flex-grow">
+                                            <p class="text-sm font-semibold line-clamp-2 leading-snug">${lecture.title}</p>
+                                            <div class="flex items-center mt-1.5">
+                                                <i class="fa-solid ${icon} text-xs ${isSelected ? 'text-indigo-300' : typeColor} mr-1.5"></i>
+                                                <span class="text-[10px] uppercase tracking-wider opacity-70">${isVideo ? 'Video' : (lecture.type === 'dpp' ? 'DPP' : 'PDF')}</span>
+                                            </div>
+                                        </div>
+                                        ${isSelected ? '<div class="self-center ml-2"><div class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div></div>' : ''}
+                                    </div>
+                                `}).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderAdminDashboard() {
+                // Calculate used and available codes for each batch
+                let totalUsedCodes = this.state.usedTokens.length;
+                let totalAvailableCodes = 0;
+                
+                this.state.batches.forEach(batch => {
+                    const batchCodes = this.state.validTokens[batch.id] || [];
+                    totalAvailableCodes += batchCodes.length;
+                });
+                
+                return `
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
+                            <div>
+                                <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight">Admin Dashboard</h1>
+                                <p class="text-slate-500 mt-1">Manage courses, users, and content.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-3 w-full md:w-auto">
+                                <button onclick="app.showBatchCodes()" class="flex-grow md:flex-none bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-3 rounded-xl hover:shadow-xl transition font-bold shadow-lg shadow-emerald-500/20 flex items-center justify-center">
+                                    <i class="fa-solid fa-key mr-2"></i> View Batch Codes
+                                </button>
+                                <button onclick="app.toggleModal('createBatchModal')" class="flex-grow md:flex-none bg-slate-800 text-white px-5 py-3 rounded-xl hover:bg-slate-900 transition font-bold shadow-lg flex items-center justify-center">
+                                    <i class="fa-solid fa-folder-plus mr-2"></i> New Batch
+                                </button>
+                                <button onclick="app.showRemoveOptions()" 
+                                        class="flex-grow md:flex-none bg-gradient-to-r from-red-600 to-pink-600 text-white px-5 py-3 rounded-xl hover:shadow-xl transition font-bold shadow-lg shadow-red-500/20 flex items-center justify-center">
+                                    <i class="fa-solid fa-trash mr-2"></i> Remove Content
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Total Batches</div>
+                                <div class="text-3xl font-bold text-slate-900">${this.state.batches.length}</div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Active Students</div>
+                                <div class="text-3xl font-bold text-slate-900">${totalUsedCodes}</div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Available Codes</div>
+                                <div class="text-3xl font-bold text-indigo-600">${totalAvailableCodes}</div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Used Codes</div>
+                                <div class="text-3xl font-bold text-red-600">${totalUsedCodes}</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            
+                            <!-- Left Col: Content Management Actions -->
+                            <div class="lg:col-span-1 space-y-6">
+                                <div class="bg-white rounded-2xl shadow-lg border border-indigo-50 overflow-hidden">
+                                    <div class="p-6 bg-gradient-to-br from-indigo-600 to-blue-700 text-white">
+                                        <h2 class="text-xl font-bold"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Quick Actions</h2>
+                                        <p class="text-indigo-100 text-sm mt-1">Expand your course structure</p>
+                                    </div>
+                                    <div class="p-4 space-y-3">
+                                        <button onclick="app.toggleModal('createSubjectModal')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition flex items-center group">
+                                            <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3 group-hover:scale-110 transition">
+                                                <i class="fa-solid fa-book"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-slate-800">Add Subject</div>
+                                                <div class="text-xs text-slate-500">To an existing batch</div>
+                                            </div>
+                                            <i class="fa-solid fa-chevron-right ml-auto text-slate-300"></i>
+                                        </button>
+                                        <button onclick="app.toggleModal('createChapterModal')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition flex items-center group">
+                                            <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mr-3 group-hover:scale-110 transition">
+                                                <i class="fa-solid fa-list"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-slate-800">Add Chapter</div>
+                                                <div class="text-xs text-slate-500">To a subject</div>
+                                            </div>
+                                            <i class="fa-solid fa-chevron-right ml-auto text-slate-300"></i>
+                                        </button>
+                                        <button onclick="app.toggleModal('addContentModal')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition flex items-center group">
+                                            <div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center mr-3 group-hover:scale-110 transition">
+                                                <i class="fa-solid fa-file-circle-plus"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-slate-800">Add Content</div>
+                                                <div class="text-xs text-slate-500">Video, PDF, or DPP</div>
+                                            </div>
+                                            <i class="fa-solid fa-chevron-right ml-auto text-slate-300"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-2xl shadow p-6">
+                                    <h3 class="font-bold text-slate-900 mb-4">Batch Codes Status</h3>
+                                    <div class="space-y-4 max-h-64 overflow-y-auto">
+                                        ${this.state.batches.map(batch => {
+                                            const batchCodes = this.state.validTokens[batch.id] || [];
+                                            const usedCodes = this.state.usedTokens.filter(t => t.batchId === batch.id).length;
+                                            const availableCodes = batchCodes.length - usedCodes;
+                                            
+                                            return `
+                                                <div class="border border-slate-200 rounded-xl p-3">
+                                                    <div class="font-bold text-sm text-slate-700 mb-2 flex items-center justify-between">
+                                                        <div class="flex items-center">
+                                                            <i class="fa-solid fa-graduation-cap text-indigo-500 mr-2"></i>
+                                                            ${batch.name}
+                                                            <span class="ml-2 text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded">${batchCodes.length} total codes</span>
+                                                        </div>
+                                                        <button onclick="app.deleteBatch('${batch.id}')" class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded hover:bg-red-200 transition">
+                                                            <i class="fa-solid fa-trash mr-1"></i> Delete
+                                                        </button>
+                                                    </div>
+                                                    <div class="grid grid-cols-2 gap-2">
+                                                        <div class="bg-green-50 p-2 rounded-lg border border-green-100">
+                                                            <div class="text-xs text-green-600 font-semibold">Available</div>
+                                                            <div class="text-xl font-bold text-green-700">${availableCodes}</div>
+                                                        </div>
+                                                        <div class="bg-red-50 p-2 rounded-lg border border-red-100">
+                                                            <div class="text-xs text-red-600 font-semibold">Used</div>
+                                                            <div class="text-xl font-bold text-red-700">${usedCodes}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Col: Tree View -->
+                            <div class="lg:col-span-2">
+                                <div class="bg-white rounded-2xl shadow p-6">
+                                    <h2 class="text-xl font-bold text-slate-900 mb-6">Course Structure Overview</h2>
+                                    <div class="space-y-6">
+                                        ${this.state.batches.map(b => `
+                                            <div class="border border-slate-200 rounded-xl overflow-hidden">
+                                                <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center">
+                                                    <h3 class="font-bold text-slate-800"><i class="fa-solid fa-graduation-cap text-indigo-500 mr-2"></i> ${b.name}</h3>
+                                                    <div class="flex items-center">
+                                                        <span class="text-xs bg-white border border-slate-200 px-2 py-1 rounded text-slate-500 mr-2">${b.subjects.length} Subjects</span>
+                                                        <button onclick="app.deleteBatch('${b.id}')" class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded hover:bg-red-200 transition">
+                                                            <i class="fa-solid fa-trash mr-1"></i> Delete
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="p-4 space-y-4">
+                                                    ${b.subjects.length === 0 ? '<p class="text-sm text-slate-400 italic">No subjects added.</p>' : ''}
+                                                    ${b.subjects.map(s => `
+                                                        <div class="pl-4 border-l-2 border-indigo-100">
+                                                            <div class="flex items-center mb-2">
+                                                                <span class="font-semibold text-slate-700 text-sm">${s.name}</span>
+                                                                <span class="ml-2 text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">${s.chapters.length} Chapters</span>
+                                                            </div>
+                                                            <div class="pl-4 space-y-1">
+                                                                ${s.chapters.map(c => `
+                                                                    <div class="text-xs text-slate-500 flex items-center">
+                                                                        <i class="fa-solid fa-angle-right mr-2 text-slate-300"></i> 
+                                                                        ${c.name}
+                                                                        <span class="ml-auto text-[10px] bg-slate-50 px-1 rounded border border-slate-100">${c.lectures.length} Items</span>
+                                                                    </div>
+                                                                `).join('')}
+                                                            </div>
+                                                        </div>
+                                                    `).join('')}
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            toggleAdminLogin() {
+                const modal = document.getElementById('adminModal');
+                modal.classList.remove('hidden');
+            }
+
+            handleAdminLogin(e) {
+                e.preventDefault();
+                const u = document.getElementById('adminUser').value;
+                const p = document.getElementById('adminPass').value;
+                
+                if (u === 'sachin1221' && p === 'sachinkumar1221') {
+                    this.currentUser = 'admin';
+                    localStorage.setItem('currentUser', JSON.stringify('admin'));
+                    document.getElementById('adminModal').classList.add('hidden');
+                    this.navigate('adminDashboard');
+                } else {
+                    alert('Invalid Admin Credentials');
+                }
+            }
+
+            handleStudentAccess(e) {
+                e.preventDefault();
+                const code = document.getElementById('accessCode').value.trim().toUpperCase();
+                const errorEl = document.getElementById('accessError');
+                
+                // Check if code exists
+                const batchId = this.state.batchCodes[code];
+                
+                if (batchId) {
+                    // Check if code is still available
+                    const batchTokens = this.state.validTokens[batchId] || [];
+                    const tokenIndex = batchTokens.indexOf(code);
+                    
+                    if (tokenIndex !== -1) {
+                        // Remove token from valid tokens (ONE-TIME USE)
+                        batchTokens.splice(tokenIndex, 1);
+                        delete this.state.batchCodes[code];
+                        
+                        // Mark code as used
+                        this.state.codeStatus[code] = 'used';
+                        
+                        // Add to used tokens
+                        this.state.usedTokens.push({
+                            code: code,
+                            batchId: batchId,
+                            usedAt: new Date().toISOString(),
+                            usedBy: 'student'
+                        });
+                        
+                        this.saveState();
+                        
+                        // Set current user and navigate to batch
+                        this.currentUser = 'student';
+                        localStorage.setItem('currentUser', JSON.stringify('student'));
+                        document.getElementById('accessModal').classList.add('hidden');
+                        
+                        // Navigate to the specific batch
+                        this.navigate('batch', {batchId: batchId});
+                        
+                        // Show success message
+                        alert('Access granted! Welcome to the batch.');
+                    } else {
+                        // Code already used
+                        errorEl.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-2"></i> Code already used`;
+                        errorEl.classList.remove('hidden');
+                    }
+                } else {
+                    // Invalid code
+                    errorEl.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-2"></i> Invalid code`;
+                    errorEl.classList.remove('hidden');
+                }
+            }
+            
+            showBatchCodes() {
+                const modal = document.getElementById('batchCodesModal');
+                const batchSelector = document.getElementById('batchSelector');
+                
+                // Populate batch selector
+                batchSelector.innerHTML = this.state.batches.map(batch => 
+                    `<option value="${batch.id}">${batch.name}</option>`
+                ).join('');
+                
+                // Load codes for first batch
+                if (this.state.batches.length > 0) {
+                    this.loadBatchCodes();
+                }
+                
+                modal.classList.remove('hidden');
+            }
+            
+            loadBatchCodes() {
+                const batchId = document.getElementById('batchSelector').value;
+                const batch = this.state.batches.find(b => b.id === batchId);
+                
+                if (!batch) return;
+                
+                document.getElementById('currentBatchName').textContent = batch.name;
+                
+                const allCodes = this.state.validTokens[batchId] || [];
+                const usedCodes = this.state.usedTokens.filter(t => t.batchId === batchId).length;
+                const availableCodes = allCodes.length - usedCodes;
+                
+                document.getElementById('totalCodesCount').textContent = allCodes.length;
+                document.getElementById('usedCodesCount').textContent = usedCodes;
+                document.getElementById('availableCodesCount').textContent = availableCodes;
+                
+                const container = document.getElementById('codesContainer').querySelector('.grid');
+                container.innerHTML = '';
+                
+                allCodes.forEach(code => {
+                    const isUsed = this.state.codeStatus[code] === 'used';
+                    const codeEl = document.createElement('div');
+                    codeEl.className = `p-2 rounded-lg text-center text-sm font-mono font-bold ${isUsed ? 'bg-red-100 text-red-700 line-through' : 'bg-green-100 text-green-700'}`;
+                    codeEl.textContent = code;
+                    codeEl.title = isUsed ? 'Already used' : 'Available';
+                    container.appendChild(codeEl);
+                });
+            }
+            
+            generateNewCodes() {
+                const batchId = document.getElementById('batchSelector').value;
+                if (!batchId) {
+                    alert('Please select a batch first!');
+                    return;
+                }
+                
+                const count = prompt('How many new codes to generate?', '50');
+                if (!count || isNaN(count)) return;
+                
+                const newCodes = [];
+                for (let i = 0; i < parseInt(count); i++) {
+                    let code;
+                    do {
+                        const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
+                        code = `${batchId.toUpperCase()}_${randomPart}`;
+                    } while (newCodes.includes(code) || this.state.batchCodes[code]);
+                    newCodes.push(code);
+                    this.state.batchCodes[code] = batchId;
+                    this.state.codeStatus[code] = 'available';
+                }
+                
+                // Add to existing codes
+                if (!this.state.validTokens[batchId]) {
+                    this.state.validTokens[batchId] = [];
+                }
+                this.state.validTokens[batchId].push(...newCodes);
+                
+                this.saveState();
+                this.loadBatchCodes();
+                alert(`${count} new codes generated for this batch!`);
+            }
+            
+            copyAllCodes() {
+                const batchId = document.getElementById('batchSelector').value;
+                const allCodes = this.state.validTokens[batchId] || [];
+                const text = allCodes.join('\n');
+                
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('All codes copied to clipboard!');
+                }).catch(() => {
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    alert('All codes copied to clipboard!');
+                });
+            }
+            
+            deleteBatch(batchId) {
+                if (!confirm(`Are you sure you want to delete this batch?\nThis will also delete all subjects, chapters, lectures and access codes for this batch.\nThis action cannot be undone!`)) {
+                    return;
+                }
+                
+                // Find batch index
+                const batchIndex = this.state.batches.findIndex(b => b.id === batchId);
+                if (batchIndex === -1) {
+                    alert('Batch not found!');
+                    return;
+                }
+                
+                // Remove batch
+                this.state.batches.splice(batchIndex, 1);
+                
+                // Remove all codes for this batch from validTokens
+                delete this.state.validTokens[batchId];
+                
+                // Remove from batchCodes and codeStatus
+                Object.keys(this.state.batchCodes).forEach(code => {
+                    if (this.state.batchCodes[code] === batchId) {
+                        delete this.state.batchCodes[code];
+                        delete this.state.codeStatus[code];
+                    }
+                });
+                
+                // Remove from usedTokens
+                this.state.usedTokens = this.state.usedTokens.filter(t => t.batchId !== batchId);
+                
+                this.saveState();
+                this.render();
+                alert('Batch deleted successfully!');
+            }
+
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('currentUser');
+                this.navigate('home');
+            }
+
+            openBatch(batchId) {
+                this.selectedBatch = this.state.batches.find(b => b.id === batchId);
+                if (this.checkAccess()) {
+                    this.navigate('batch', {batchId});
+                }
+            }
+
+            toggleSubject(subjectId) {
+                this.selectedSubject = this.selectedBatch.subjects.find(s => s.id === subjectId);
+                this.selectedChapter = null; // reset
+                this.render();
+                setTimeout(() => {
+                    const el = document.getElementById('chaptersContainer');
+                    if(el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+                }, 100);
+            }
+
+            toggleChapter(chapterId) {
+                if (this.selectedChapter && this.selectedChapter.id === chapterId) {
+                    this.selectedChapter = null;
+                } else {
+                    this.selectedChapter = this.selectedSubject.chapters.find(c => c.id === chapterId);
+                }
+                this.render();
+            }
+
+            playLecture(bId, sId, cId, lId) {
+                this.navigate('player', {batchId: bId, subjectId: sId, chapterId: cId, lectureId: lId});
+            }
+
+            initPlayer() {
+                if (!this.selectedLecture) return;
+
+                const video = document.getElementById('videoPlayer');
+                const iframe = document.getElementById('iframePlayer');
+                const url = this.selectedLecture.url;
+
+                if (this.selectedLecture.type === 'youtube') {
+                    video.style.display = 'none';
+                    iframe.classList.remove('hidden');
+                    iframe.src = url;
+                } else if (this.selectedLecture.type === 'hls') {
+                    iframe.style.display = 'none';
+                    video.style.display = 'block';
+                    
+                    if (Hls.isSupported()) {
+                        const hls = new Hls();
+                        hls.loadSource(url);
+                        hls.attachMedia(video);
+                        hls.on(Hls.Events.MANIFEST_PARSED, function() {
+                            video.play();
+                        });
+                    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                        video.src = url;
+                        video.addEventListener('loadedmetadata', function() {
+                            video.play();
+                        });
+                    }
+                }
+            }
+
+            // --- ENHANCED CHAT FUNCTIONS ---
+            toggleChat() {
+                const container = document.getElementById('chatContainer');
+                const toggleBtn = document.getElementById('chatToggle');
+                const badge = document.getElementById('chatBadge');
+                
+                if (this.chatOpen) {
+                    container.classList.add('hidden');
+                    toggleBtn.innerHTML = '<i class="fa-solid fa-message text-xl"></i>';
+                    toggleBtn.classList.remove('pulse-glow');
+                    this.chatInfoOpen = false;
+                    document.getElementById('chatInfoSidebar').classList.remove('active');
+                } else {
+                    container.classList.remove('hidden');
+                    toggleBtn.innerHTML = '<i class="fa-solid fa-times text-xl"></i>';
+                    this.loadChatMessages();
+                    toggleBtn.classList.add('pulse-glow');
+                    badge.classList.add('hidden');
+                    
+                    // Update online status
+                    this.userProfile.online = true;
+                    this.userProfile.lastSeen = Date.now();
+                    localStorage.setItem('chatUserProfile_' + this.userId, JSON.stringify(this.userProfile));
+                }
+                this.chatOpen = !this.chatOpen;
+            }
+
+            toggleChatInfo() {
+                const sidebar = document.getElementById('chatInfoSidebar');
+                sidebar.classList.toggle('active');
+                this.chatInfoOpen = !this.chatInfoOpen;
+            }
+
+            toggleChatSearch() {
+                const searchBar = document.getElementById('chatSearchBar');
+                searchBar.classList.toggle('hidden');
+                if (!searchBar.classList.contains('hidden')) {
+                    document.getElementById('chatSearchInput').focus();
+                }
+            }
+
+            toggleChatMenu() {
+                // Simple menu toggle - can be expanded
+                alert('Chat menu options coming soon!');
+            }
+
+            toggleEmojiPicker() {
+                const picker = document.getElementById('emojiPicker');
+                picker.classList.toggle('active');
+                this.emojiPickerOpen = !this.emojiPickerOpen;
+            }
+
+            toggleAttachmentMenu() {
+                const menu = document.getElementById('attachmentMenu');
+                menu.classList.toggle('hidden');
+            }
+
+            toggleVoiceRecording() {
+                const voiceBtn = document.getElementById('voiceButton');
+                const recordingIndicator = document.getElementById('recordingIndicator');
+                const chatInput = document.getElementById('chatInput');
+                
+                if (!this.recordingVoice) {
+                    // Start recording
+                    this.recordingVoice = true;
+                    this.recordingStartTime = Date.now();
+                    voiceBtn.innerHTML = '<i class="fa-solid fa-stop text-red-500"></i>';
+                    recordingIndicator.classList.remove('hidden');
+                    chatInput.placeholder = "Recording... Speak now";
+                    
+                    // Simulate recording duration
+                    this.recordingTimer = setInterval(() => {
+                        const duration = Math.floor((Date.now() - this.recordingStartTime) / 1000);
+                        document.querySelector('#recordingIndicator span').textContent = 
+                            `Recording... ${duration}s`;
+                    }, 1000);
+                } else {
+                    // Stop recording
+                    this.recordingVoice = false;
+                    voiceBtn.innerHTML = '<i class="fa-solid fa-microphone text-slate-500"></i>';
+                    recordingIndicator.classList.add('hidden');
+                    chatInput.placeholder = "Type a message...";
+                    clearInterval(this.recordingTimer);
+                    
+                    // Send voice message
+                    const duration = Math.floor((Date.now() - this.recordingStartTime) / 1000);
+                    if (duration > 1) {
+                        this.sendVoiceMessage(duration);
+                    }
+                }
+            }
+
+            sendVoiceMessage(duration) {
+                const voiceMessage = {
+                    id: 'voice_' + Date.now(),
+                    type: 'voice',
+                    user: this.userProfile.name,
+                    avatar: this.userProfile.avatar,
+                    duration: duration,
+                    time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                    timestamp: Date.now(),
+                    status: 'sent'
+                };
+                
+                this.addVoiceMessageToChat(voiceMessage, true);
+                this.simulateBotResponse('voice');
+            }
+
+            addVoiceMessageToChat(message, isCurrentUser = false) {
+                const messagesDiv = document.getElementById('chatMessages');
+                
+                const messageHTML = `
+                    <div class="flex ${isCurrentUser ? 'justify-end' : 'justify-start'} mb-4">
+                        ${!isCurrentUser ? `
+                            <div class="flex-shrink-0 w-10 h-10 ${message.avatar.bg} ${message.avatar.text} rounded-full flex items-center justify-center text-sm font-bold mr-3 relative">
+                                ${message.avatar.initials}
+                                <div class="online-dot"></div>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="relative whatsapp-message">
+                            <div class="${isCurrentUser ? 'bg-gradient-to-r from-emerald-100 to-emerald-50 rounded-2xl rounded-br-none' : 'bg-white rounded-2xl rounded-bl-none'} p-3 shadow-sm border border-emerald-100">
+                                ${!isCurrentUser ? `
+                                    <div class="group-message-info">
+                                        <span class="font-bold text-slate-700">${message.user}</span>
+                                        <span class="text-xs">${message.time}</span>
+                                    </div>
+                                ` : ''}
+                                
+                                <div class="voice-message">
+                                    <button class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                                        <i class="fa-solid fa-play"></i>
+                                    </button>
+                                    <div class="flex-grow">
+                                        <div class="h-1 bg-white/30 rounded-full overflow-hidden">
+                                            <div class="h-full bg-white w-3/4"></div>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm">${message.duration}s</span>
+                                </div>
+                                
+                                <div class="flex justify-end items-center mt-2">
+                                    <span class="text-[10px] text-slate-500">${message.time}</span>
+                                    ${isCurrentUser ? `
+                                        <span class="message-status text-[10px] ${message.status === 'read' ? 'text-blue-500' : 'text-slate-400'} ml-1">
+                                            <i class="fa-solid fa-check${message.status === 'read' ? '-double' : ''}"></i>
+                                        </span>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <div class="message-tail ${isCurrentUser ? 'right' : 'left'}"></div>
+                            
+                            <!-- Seen By -->
+                            ${isCurrentUser ? `
+                                <div class="seen-by">
+                                    <i class="fa-solid fa-eye text-xs"></i>
+                                    <span>48</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        ${isCurrentUser ? `
+                            <div class="flex-shrink-0 w-10 h-10 ${this.userProfile.avatar.bg} ${this.userProfile.avatar.text} rounded-full flex items-center justify-center text-sm font-bold ml-3 relative">
+                                ${this.userProfile.avatar.initials}
+                                <div class="online-dot"></div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                
+                messagesDiv.insertAdjacentHTML('beforeend', messageHTML);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+
+            addEmoji(emoji) {
+                const input = document.getElementById('chatInput');
+                input.value += emoji;
+                input.focus();
+            }
+
+            autoResizeTextarea(textarea) {
+                textarea.style.height = 'auto';
+                textarea.style.height = Math.min(textarea.scrollHeight, 100) + 'px';
+            }
+
+            handleChatKeydown(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    this.sendChatMessage();
+                }
+                
+                // Typing indicator
+                if (e.key && !e.ctrlKey && !e.metaKey) {
+                    this.showTypingIndicator();
+                    clearTimeout(this.typingTimeout);
+                    this.typingTimeout = setTimeout(() => {
+                        this.hideTypingIndicator();
+                    }, 2000);
+                }
+            }
+
+            replyToMessage(messageId) {
+                const message = this.state.chatMessages.find(m => m.id === messageId);
+                if (message) {
+                    this.replyingTo = message;
+                    document.getElementById('replyPreview').classList.remove('hidden');
+                    document.getElementById('replyToUser').textContent = message.user;
+                    document.getElementById('replyPreviewText').textContent = 
+                        message.text.length > 50 ? message.text.substring(0, 50) + '...' : message.text;
+                }
+            }
+
+            cancelReply() {
+                this.replyingTo = null;
+                document.getElementById('replyPreview').classList.add('hidden');
+            }
+
+            forwardMessage(messageId) {
+                this.forwardingMessageId = messageId;
+                document.getElementById('forwardModal').classList.add('active');
+            }
+
+            closeForwardModal() {
+                document.getElementById('forwardModal').classList.remove('active');
+            }
+
+            confirmForward() {
+                alert('Message forwarded!');
+                this.closeForwardModal();
+            }
+
+            reactToMessage(messageId) {
+                const reactions = ['❤️', '👍', '👏', '🔥', '🎉', '😮', '😢'];
+                const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
+                
+                // Update message in state
+                const messageIndex = this.state.chatMessages.findIndex(m => m.id === messageId);
+                if (messageIndex !== -1) {
+                    if (!this.state.chatMessages[messageIndex].reactions) {
+                        this.state.chatMessages[messageIndex].reactions = [];
+                    }
+                    this.state.chatMessages[messageIndex].reactions.push({
+                        emoji: randomReaction,
+                        user: this.userProfile.name
+                    });
+                    localStorage.setItem('nextTopperChat', JSON.stringify(this.state.chatMessages));
+                }
+                
+                // Show reaction on UI
+                alert(`Reacted with ${randomReaction}`);
+            }
+
+            sendAttachment(type) {
+                const attachments = {
+                    document: { icon: '📄', name: 'Notes.pdf', size: '2.4 MB' },
+                    image: { icon: '🖼️', name: 'Diagram.png', size: '1.8 MB' },
+                    camera: { icon: '📷', name: 'Photo.jpg', size: '3.2 MB' },
+                    contact: { icon: '👤', name: 'Contact.vcf', size: '15 KB' }
+                };
+                
+                const attachment = attachments[type];
+                const message = {
+                    id: 'attach_' + Date.now(),
+                    type: 'attachment',
+                    user: this.userProfile.name,
+                    avatar: this.userProfile.avatar,
+                    attachment: attachment,
+                    time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                    timestamp: Date.now(),
+                    status: 'sent'
+                };
+                
+                this.addAttachmentMessage(message, true);
+                this.toggleAttachmentMenu();
+            }
+
+            addAttachmentMessage(message, isCurrentUser = false) {
+                const messagesDiv = document.getElementById('chatMessages');
+                
+                const messageHTML = `
+                    <div class="flex ${isCurrentUser ? 'justify-end' : 'justify-start'} mb-4">
+                        ${!isCurrentUser ? `
+                            <div class="flex-shrink-0 w-10 h-10 ${message.avatar.bg} ${message.avatar.text} rounded-full flex items-center justify-center text-sm font-bold mr-3 relative">
+                                ${message.avatar.initials}
+                                <div class="online-dot"></div>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="relative whatsapp-message">
+                            <div class="${isCurrentUser ? 'bg-gradient-to-r from-emerald-100 to-emerald-50 rounded-2xl rounded-br-none' : 'bg-white rounded-2xl rounded-bl-none'} p-3 shadow-sm border border-emerald-100">
+                                ${!isCurrentUser ? `
+                                    <div class="group-message-info">
+                                        <span class="font-bold text-slate-700">${message.user}</span>
+                                        <span class="text-xs">${message.time}</span>
+                                    </div>
+                                ` : ''}
+                                
+                                <div class="flex items-center p-3 bg-white/50 rounded-lg border border-slate-200">
+                                    <div class="text-2xl mr-3">${message.attachment.icon}</div>
+                                    <div class="flex-grow">
+                                        <div class="font-medium text-slate-800">${message.attachment.name}</div>
+                                        <div class="text-xs text-slate-500">${message.attachment.size}</div>
+                                    </div>
+                                    <button class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 hover:bg-emerald-200 flex items-center justify-center">
+                                        <i class="fa-solid fa-download"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="flex justify-end items-center mt-2">
+                                    <span class="text-[10px] text-slate-500">${message.time}</span>
+                                    ${isCurrentUser ? `
+                                        <span class="message-status text-[10px] ${message.status === 'read' ? 'text-blue-500' : 'text-slate-400'} ml-1">
+                                            <i class="fa-solid fa-check${message.status === 'read' ? '-double' : ''}"></i>
+                                        </span>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <div class="message-tail ${isCurrentUser ? 'right' : 'left'}"></div>
+                        </div>
+                        
+                        ${isCurrentUser ? `
+                            <div class="flex-shrink-0 w-10 h-10 ${this.userProfile.avatar.bg} ${this.userProfile.avatar.text} rounded-full flex items-center justify-center text-sm font-bold ml-3 relative">
+                                ${this.userProfile.avatar.initials}
+                                <div class="online-dot"></div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                
+                messagesDiv.insertAdjacentHTML('beforeend', messageHTML);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+
+            showTypingIndicator(user = null) {
+                const indicator = document.getElementById('typingIndicator');
+                const typingUser = document.getElementById('typingUser');
+                
+                if (user) {
+                    typingUser.textContent = `${user} is typing...`;
+                } else {
+                    const users = ['Physics Pro', 'Math Wizard', 'Chemistry Expert', 'Study Buddy'];
+                    typingUser.textContent = `${users[Math.floor(Math.random() * users.length)]} is typing...`;
+                }
+                
+                indicator.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    const messagesDiv = document.getElementById('chatMessages');
+                    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                }, 100);
+            }
+
+            hideTypingIndicator() {
+                const indicator = document.getElementById('typingIndicator');
+                indicator.classList.add('hidden');
+            }
+
+            sendChatMessage() {
+                const input = document.getElementById('chatInput');
+                const message = input.value.trim();
+                
+                if (!message) return;
+                
+                const newMessage = {
+                    id: 'msg_' + Date.now(),
+                    user: this.userProfile.name,
+                    avatar: this.userProfile.avatar,
+                    text: message,
+                    time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                    timestamp: Date.now(),
+                    status: 'sent',
+                    replyTo: this.replyingTo
+                };
+                
+                // Add to state
+                if (!this.state.chatMessages) {
+                    this.state.chatMessages = [];
+                }
+                this.state.chatMessages.push(newMessage);
+                
+                // Save to localStorage
+                localStorage.setItem('nextTopperChat', JSON.stringify(this.state.chatMessages));
+                
+                // Add to chat UI
+                this.addMessageToChat(newMessage, true);
+                
+                // Clear input and reply
+                input.value = '';
+                input.style.height = 'auto';
+                this.cancelReply();
+                
+                // Auto-scroll
+                const messagesDiv = document.getElementById('chatMessages');
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                
+                // Simulate typing indicator
+                this.showTypingIndicator();
+                
+                // Simulate random response after delay
+                setTimeout(() => {
+                    this.hideTypingIndicator();
+                    
+                    if (Math.random() > 0.2) {
+                        const responses = [
+                            "Great point! 👍",
+                            "I had the same doubt!",
+                            "Thanks for sharing!",
+                            "Can someone explain this in detail?",
+                            "Let's discuss this concept more!",
+                            "That's very helpful! 🙏",
+                            "I agree with you 💯",
+                            "Anyone solved the DPP questions?",
+                            "This topic is also in NCERT! 📚",
+                            "Important for board exams! ⭐",
+                            "Need more examples on this",
+                            "Can we have a doubt session on this?"
+                        ];
+                        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                        
+                        const botUsers = [
+                            {name: 'Physics_Pro', avatar: {bg: 'bg-blue-100', text: 'text-blue-600', initials: 'PP'}},
+                            {name: 'Math_Wizard', avatar: {bg: 'bg-purple-100', text: 'text-purple-600', initials: 'MW'}},
+                            {name: 'Chem_Expert', avatar: {bg: 'bg-green-100', text: 'text-green-600', initials: 'CE'}},
+                            {name: 'Study_Buddy', avatar: {bg: 'bg-amber-100', text: 'text-amber-600', initials: 'SB'}}
+                        ];
+                        const botUser = botUsers[Math.floor(Math.random() * botUsers.length)];
+                        
+                        const botMessage = {
+                            id: 'msg_' + Date.now(),
+                            user: botUser.name,
+                            avatar: botUser.avatar,
+                            text: randomResponse,
+                            time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                            timestamp: Date.now(),
+                            status: 'delivered'
+                        };
+                        
+                        // Add to state
+                        this.state.chatMessages.push(botMessage);
+                        localStorage.setItem('nextTopperChat', JSON.stringify(this.state.chatMessages));
+                        
+                        // Add to UI
+                        this.addMessageToChat(botMessage, false);
+                        
+                        // Randomly send voice message or attachment
+                        if (Math.random() > 0.7) {
+                            setTimeout(() => {
+                                if (Math.random() > 0.5) {
+                                    this.simulateBotResponse('voice');
+                                } else {
+                                    this.simulateBotResponse('attachment');
+                                }
+                            }, 1000);
+                        }
+                    }
+                }, 1500 + Math.random() * 2000);
+            }
+
+            simulateBotResponse(type = 'text') {
+                setTimeout(() => {
+                    if (type === 'voice') {
+                        const voiceMessage = {
+                            id: 'voice_' + Date.now(),
+                            type: 'voice',
+                            user: 'Study_Buddy',
+                            avatar: {bg: 'bg-amber-100', text: 'text-amber-600', initials: 'SB'},
+                            duration: Math.floor(Math.random() * 30) + 5,
+                            time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                            timestamp: Date.now(),
+                            status: 'delivered'
+                        };
+                        this.addVoiceMessageToChat(voiceMessage, false);
+                    } else if (type === 'attachment') {
+                        const attachments = [
+                            {icon: '📄', name: 'Chemical_Equations.pdf', size: '1.2 MB'},
+                            {icon: '🖼️', name: 'Science_Diagram.png', size: '850 KB'},
+                            {icon: '📊', name: 'Math_Formulas.pdf', size: '3.1 MB'}
+                        ];
+                        const attachment = attachments[Math.floor(Math.random() * attachments.length)];
+                        
+                        const attachMessage = {
+                            id: 'attach_' + Date.now(),
+                            type: 'attachment',
+                            user: 'Physics_Pro',
+                            avatar: {bg: 'bg-blue-100', text: 'text-blue-600', initials: 'PP'},
+                            attachment: attachment,
+                            time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                            timestamp: Date.now(),
+                            status: 'delivered'
+                        };
+                        this.addAttachmentMessage(attachMessage, false);
+                    }
+                }, 1000);
+            }
+
+            addMessageToChat(message, isCurrentUser = false) {
+                const messagesDiv = document.getElementById('chatMessages');
+                
+                const messageHTML = `
+                    <div class="message-container flex ${isCurrentUser ? 'justify-end' : 'justify-start'} mb-4">
+                        ${!isCurrentUser ? `
+                            <div class="flex-shrink-0 w-10 h-10 ${message.avatar.bg} ${message.avatar.text} rounded-full flex items-center justify-center text-sm font-bold mr-3 relative">
+                                ${message.avatar.initials}
+                                <div class="online-dot"></div>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="relative whatsapp-message">
+                            ${message.replyTo ? `
+                                <div class="reply-message">
+                                    <div class="text-xs font-bold text-slate-600">Replying to ${message.replyTo.user}</div>
+                                    <div class="text-xs text-slate-500 truncate">${message.replyTo.text.substring(0, 50)}${message.replyTo.text.length > 50 ? '...' : ''}</div>
+                                </div>
+                            ` : ''}
+                            
+                            <div class="${isCurrentUser ? 'bg-gradient-to-r from-emerald-100 to-emerald-50 rounded-2xl rounded-br-none' : 'bg-white rounded-2xl rounded-bl-none'} p-3 shadow-sm border border-emerald-100">
+                                ${!isCurrentUser ? `
+                                    <div class="group-message-info">
+                                        <span class="font-bold text-slate-700">${message.user}</span>
+                                        <span class="text-xs">${message.time}</span>
+                                    </div>
+                                ` : ''}
+                                
+                                <p class="text-sm text-slate-800">${message.text}</p>
+                                
+                                ${message.reactions ? `
+                                    <div class="message-reaction">
+                                        ${message.reactions.map(r => r.emoji).join(' ')}
+                                        <span class="text-xs">${message.reactions.length}</span>
+                                    </div>
+                                ` : ''}
+                                
+                                <div class="flex justify-end items-center mt-2">
+                                    <span class="text-[10px] text-slate-500">${message.time}</span>
+                                    ${isCurrentUser ? `
+                                        <span class="message-status text-[10px] ${message.status === 'read' ? 'text-blue-500' : 'text-slate-400'} ml-1">
+                                            <i class="fa-solid fa-check${message.status === 'read' ? '-double' : ''}"></i>
+                                        </span>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <div class="message-tail ${isCurrentUser ? 'right' : 'left'}"></div>
+                            
+                            <!-- Message Menu -->
+                            <div class="message-menu">
+                                <button onclick="app.replyToMessage('${message.id}')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center" title="Reply">
+                                    <i class="fa-solid fa-reply text-slate-600"></i>
+                                </button>
+                                <button onclick="app.forwardMessage('${message.id}')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center" title="Forward">
+                                    <i class="fa-solid fa-share text-slate-600"></i>
+                                </button>
+                                <button onclick="app.reactToMessage('${message.id}')" class="w-8 h-8 hover:bg-slate-100 rounded flex items-center justify-center" title="React">
+                                    <i class="fa-regular fa-face-smile text-slate-600"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Seen By -->
+                            ${isCurrentUser ? `
+                                <div class="seen-by">
+                                    <i class="fa-solid fa-eye text-xs"></i>
+                                    <span>${Math.floor(Math.random() * 20) + 30}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        ${isCurrentUser ? `
+                            <div class="flex-shrink-0 w-10 h-10 ${this.userProfile.avatar.bg} ${this.userProfile.avatar.text} rounded-full flex items-center justify-center text-sm font-bold ml-3 relative">
+                                ${this.userProfile.avatar.initials}
+                                <div class="online-dot"></div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                
+                messagesDiv.insertAdjacentHTML('beforeend', messageHTML);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+
+            loadChatMessages() {
+                const messagesDiv = document.getElementById('chatMessages');
+                // Clear only messages, keep the welcome message
+                messagesDiv.innerHTML = '';
+                
+                // Add date separator
+                messagesDiv.innerHTML = `
+                    <div class="date-separator">
+                        <span>Today</span>
+                    </div>
+                `;
+                
+                // Add welcome message
+                const welcomeMsg = `
+                    <div class="message-container flex justify-start mb-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold mr-3 relative">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <div class="online-dot"></div>
+                        </div>
+                        <div class="relative whatsapp-message">
+                            <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-slate-100">
+                                <div class="group-message-info">
+                                    <span class="font-bold text-slate-700">NT & PW Bot</span>
+                                    <span class="text-xs">10:30 AM</span>
+                                </div>
+                                <p class="text-sm text-slate-800">Welcome to NT & PW Study Group! 🚀 Feel free to ask questions, share notes, and help each other. This chat is end-to-end encrypted.</p>
+                                <div class="mt-2 flex items-center text-xs text-slate-500">
+                                    <i class="fa-solid fa-lock mr-1"></i> Encrypted • 
+                                    <i class="fa-solid fa-eye ml-2 mr-1"></i> Seen by 48
+                                </div>
+                            </div>
+                            <div class="message-tail left"></div>
+                        </div>
+                    </div>
+                `;
+                messagesDiv.insertAdjacentHTML('beforeend', welcomeMsg);
+                
+                // Load chat messages from localStorage
+                const savedChat = localStorage.getItem('nextTopperChat');
+                if (savedChat) {
+                    this.state.chatMessages = JSON.parse(savedChat);
+                } else {
+                    // Add some sample messages if empty
+                    this.state.chatMessages = [
+                        {
+                            id: 'msg1',
+                            user: 'Physics_Pro',
+                            avatar: {bg: 'bg-blue-100', text: 'text-blue-600', initials: 'PP'},
+                            text: 'Hello everyone! Who watched today\'s Science lecture on Chemical Reactions? 🧪',
+                            time: '10:32 AM',
+                            timestamp: Date.now() - 3600000,
+                            status: 'read'
+                        },
+                        {
+                            id: 'msg2',
+                            user: 'Math_Wizard',
+                            avatar: {bg: 'bg-purple-100', text: 'text-purple-600', initials: 'MW'},
+                            text: 'Yes! The Chemical Equations part was really helpful. Can someone share notes? 📝',
+                            time: '10:35 AM',
+                            timestamp: Date.now() - 3300000,
+                            status: 'read',
+                            reactions: [{emoji: '👍', user: 'Physics_Pro'}]
+                        },
+                        {
+                            id: 'msg3',
+                            user: 'Chemistry_Expert',
+                            avatar: {bg: 'bg-green-100', text: 'text-green-600', initials: 'CE'},
+                            text: 'Can someone explain oxidation and reduction with examples? 🤔',
+                            time: '10:40 AM',
+                            timestamp: Date.now() - 3000000,
+                            status: 'read'
+                        }
+                    ];
+                    localStorage.setItem('nextTopperChat', JSON.stringify(this.state.chatMessages));
+                }
+                
+                // Load messages
+                this.state.chatMessages.forEach(msg => {
+                    const isCurrentUser = msg.user === this.userProfile.name;
+                    if (msg.type === 'voice') {
+                        this.addVoiceMessageToChat(msg, isCurrentUser);
+                    } else if (msg.type === 'attachment') {
+                        this.addAttachmentMessage(msg, isCurrentUser);
+                    } else {
+                        this.addMessageToChat(msg, isCurrentUser);
+                    }
+                });
+                
+                // Auto-scroll
+                setTimeout(() => {
+                    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                }, 100);
+                
+                // Update online count with animation
+                let count = 48;
+                const onlineCountEl = document.getElementById('onlineCount');
+                setInterval(() => {
+                    count = Math.max(30, Math.min(60, count + (Math.random() > 0.5 ? 1 : -1)));
+                    onlineCountEl.textContent = count;
+                    
+                    // Random typing indicator
+                    if (Math.random() > 0.8 && !this.chatInfoOpen) {
+                        const users = ['Physics_Pro', 'Math_Wizard', 'Chemistry_Expert'];
+                        this.showTypingIndicator(users[Math.floor(Math.random() * users.length)]);
+                        setTimeout(() => this.hideTypingIndicator(), 2000 + Math.random() * 3000);
+                    }
+                }, 10000);
+            }
+
+            // --- ADMIN LOGIC ---
+            toggleModal(modalId) {
+                const el = document.getElementById(modalId);
+                if (el.classList.contains('hidden')) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            }
+
+            updateAdminSelects(type) {
+                if (type === 'chap') {
+                    const bId = document.getElementById('chapBatchSelect').value;
+                    const b = this.state.batches.find(x => x.id === bId);
+                    const sel = document.getElementById('chapSubjectSelect');
+                    sel.innerHTML = '<option value="">Select Subject</option>' + (b ? b.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('') : '');
+                } 
+                else if (type === 'con') {
+                    const bId = document.getElementById('conBatchSelect').value;
+                    const b = this.state.batches.find(x => x.id === bId);
+                    const sel = document.getElementById('conSubjectSelect');
+                    sel.innerHTML = '<option value="">Select Subject</option>' + (b ? b.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('') : '');
+                    document.getElementById('conChapterSelect').innerHTML = '<option value="">Select Chapter First</option>';
+                }
+                else if (type === 'conSub') {
+                    const bId = document.getElementById('conBatchSelect').value;
+                    const sId = document.getElementById('conSubjectSelect').value;
+                    const b = this.state.batches.find(x => x.id === bId);
+                    const s = b ? b.subjects.find(x => x.id === sId) : null;
+                    const sel = document.getElementById('conChapterSelect');
+                    sel.innerHTML = '<option value="">Select Chapter</option>' + (s ? s.chapters.map(c => `<option value="${c.id}">${c.name}</option>`).join('') : '');
+                }
+            }
+
+            handleCreateBatch(e) {
+                e.preventDefault();
+                const name = document.getElementById('newBatchName').value;
+                const desc = document.getElementById('newBatchDesc').value;
+                const img = document.getElementById('newBatchImg').value || 'https://images.unsplash.com/photo-1513258496098-3ec40b1802e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80';
+                
+                const newBatchId = 'b' + Date.now();
+                
+                this.state.batches.push({
+                    id: newBatchId,
+                    name,
+                    description: desc,
+                    image: img,
+                    subjects: []
+                });
+                
+                // Generate 200 codes for the new batch with batch prefix
+                const codes = [];
+                for (let i = 0; i < 200; i++) {
+                    let code;
+                    do {
+                        const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
+                        code = `${newBatchId.toUpperCase()}_${randomPart}`;
+                    } while (codes.includes(code) || this.state.batchCodes[code]);
+                    codes.push(code);
+                    this.state.batchCodes[code] = newBatchId;
+                    this.state.codeStatus[code] = 'available';
+                }
+                this.state.validTokens[newBatchId] = codes;
+                
+                this.saveState();
+                this.toggleModal('createBatchModal');
+                this.render();
+                
+                alert('Batch created successfully with 200 access codes!');
+            }
+
+            handleCreateSubject(e) {
+                e.preventDefault();
+                const batchId = document.getElementById('subBatchSelect').value;
+                const name = document.getElementById('newSubjectName').value;
+                const icon = document.getElementById('newSubjectIcon').value || 'fa-book';
+                
+                const batch = this.state.batches.find(b => b.id === batchId);
+                batch.subjects.push({
+                    id: 's' + Date.now(),
+                    name,
+                    icon,
+                    chapters: []
+                });
+                this.saveState();
+                this.toggleModal('createSubjectModal');
+                this.render();
+                alert('Subject added successfully!');
+            }
+
+            handleCreateChapter(e) {
+                e.preventDefault();
+                const bId = document.getElementById('chapBatchSelect').value;
+                const sId = document.getElementById('chapSubjectSelect').value;
+                const name = document.getElementById('newChapterName').value;
+                
+                const b = this.state.batches.find(x => x.id === bId);
+                const s = b.subjects.find(x => x.id === sId);
+                s.chapters.push({
+                    id: 'c' + Date.now(),
+                    name,
+                    lectures: []
+                });
+                this.saveState();
+                this.toggleModal('createChapterModal');
+                this.render();
+                alert('Chapter added successfully!');
+            }
+
+            handleAddLecture(e) {
+                e.preventDefault();
+                const bId = document.getElementById('conBatchSelect').value;
+                const sId = document.getElementById('conSubjectSelect').value;
+                const cId = document.getElementById('conChapterSelect').value;
+                const title = document.getElementById('conTitle').value;
+                const type = document.getElementById('conType').value;
+                const url = document.getElementById('conUrl').value;
+
+                const b = this.state.batches.find(x => x.id === bId);
+                const s = b.subjects.find(x => x.id === sId);
+                const c = s.chapters.find(x => x.id === cId);
+
+                c.lectures.push({
+                    id: 'l' + Date.now(),
+                    title,
+                    type,
+                    url
+                });
+                this.saveState();
+                this.toggleModal('addContentModal');
+                this.render();
+                alert('Content added successfully!');
+            }
+
+            // --- Remove Operations ---
+            showRemoveOptions() {
+                const modalHTML = `
+                    <div id="removeModal" class="fixed inset-0 z-[110] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+                        <div class="bg-white rounded-2xl w-full max-w-2xl p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-red-700"><i class="fa-solid fa-trash mr-2"></i> Remove Content</h3>
+                                <button onclick="document.getElementById('removeModal').classList.add('hidden')" 
+                                        class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Remove Batch -->
+                                <div class="border border-slate-200 rounded-xl p-4">
+                                    <h4 class="font-bold mb-3">Remove Batch</h4>
+                                    <select id="removeBatchSelect" class="w-full px-3 py-2 border rounded-lg mb-3">
+                                        <option value="">Select Batch</option>
+                                        ${this.state.batches.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}
+                                    </select>
+                                    <button onclick="app.removeBatch()" 
+                                            class="w-full py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-bold">
+                                        Remove Batch
+                                    </button>
+                                </div>
+                                
+                                <!-- Remove Subject -->
+                                <div class="border border-slate-200 rounded-xl p-4">
+                                    <h4 class="font-bold mb-3">Remove Subject</h4>
+                                    <select id="removeSubjectBatch" class="w-full px-3 py-2 border rounded-lg mb-2" onchange="app.updateRemoveSubjects()">
+                                        <option value="">Select Batch First</option>
+                                        ${this.state.batches.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}
+                                    </select>
+                                    <select id="removeSubjectSelect" class="w-full px-3 py-2 border rounded-lg mb-3">
+                                        <option value="">Select Subject</option>
+                                    </select>
+                                    <button onclick="app.removeSubject()" 
+                                            class="w-full py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 font-bold">
+                                        Remove Subject
+                                    </button>
+                                </div>
+                                
+                                <!-- Remove Chapter -->
+                                <div class="border border-slate-200 rounded-xl p-4">
+                                    <h4 class="font-bold mb-3">Remove Chapter</h4>
+                                    <select id="removeChapterBatch" class="w-full px-3 py-2 border rounded-lg mb-2" onchange="app.updateRemoveChapters()">
+                                        <option value="">Select Batch</option>
+                                        ${this.state.batches.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}
+                                    </select>
+                                    <select id="removeChapterSubject" class="w-full px-3 py-2 border rounded-lg mb-2" onchange="app.updateRemoveChaptersFinal()">
+                                        <option value="">Select Subject</option>
+                                    </select>
+                                    <select id="removeChapterSelect" class="w-full px-3 py-2 border rounded-lg mb-3">
+                                        <option value="">Select Chapter</option>
+                                    </select>
+                                    <button onclick="app.removeChapter()" 
+                                            class="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-bold">
+                                        Remove Chapter
+                                    </button>
+                                </div>
+                                
+                                <!-- Remove Lecture -->
+                                <div class="border border-slate-200 rounded-xl p-4">
+                                    <h4 class="font-bold mb-3">Remove Lecture/Content</h4>
+                                    <select id="removeLectureBatch" class="w-full px-3 py-2 border rounded-lg mb-2" onchange="app.updateRemoveLectures()">
+                                        <option value="">Select Batch</option>
+                                        ${this.state.batches.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}
+                                    </select>
+                                    <select id="removeLectureSubject" class="w-full px-3 py-2 border rounded-lg mb-2" onchange="app.updateRemoveLecturesFinal(1)">
+                                        <option value="">Select Subject</option>
+                                    </select>
+                                    <select id="removeLectureChapter" class="w-full px-3 py-2 border rounded-lg mb-2" onchange="app.updateRemoveLecturesFinal(2)">
+                                        <option value="">Select Chapter</option>
+                                    </select>
+                                    <select id="removeLectureSelect" class="w-full px-3 py-2 border rounded-lg mb-3">
+                                        <option value="">Select Lecture</option>
+                                    </select>
+                                    <button onclick="app.removeLecture()" 
+                                            class="w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-bold">
+                                        Remove Lecture
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                if (!document.getElementById('removeModal')) {
+                    document.body.insertAdjacentHTML('beforeend', modalHTML);
+                }
+                document.getElementById('removeModal').classList.remove('hidden');
+            }
+
+            updateRemoveSubjects() {
+                const batchId = document.getElementById('removeSubjectBatch').value;
+                const batch = this.state.batches.find(b => b.id === batchId);
+                const select = document.getElementById('removeSubjectSelect');
+                
+                if (batch) {
+                    select.innerHTML = '<option value="">Select Subject</option>' + 
+                        batch.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+                } else {
+                    select.innerHTML = '<option value="">Select Subject</option>';
+                }
+            }
+
+            updateRemoveChapters() {
+                const batchId = document.getElementById('removeChapterBatch').value;
+                const batch = this.state.batches.find(b => b.id === batchId);
+                const subjectSelect = document.getElementById('removeChapterSubject');
+                
+                if (batch) {
+                    subjectSelect.innerHTML = '<option value="">Select Subject</option>' + 
+                        batch.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+                } else {
+                    subjectSelect.innerHTML = '<option value="">Select Subject</option>';
+                }
+                document.getElementById('removeChapterSelect').innerHTML = '<option value="">Select Chapter</option>';
+            }
+
+            updateRemoveChaptersFinal() {
+                const batchId = document.getElementById('removeChapterBatch').value;
+                const subjectId = document.getElementById('removeChapterSubject').value;
+                const batch = this.state.batches.find(b => b.id === batchId);
+                const subject = batch ? batch.subjects.find(s => s.id === subjectId) : null;
+                const chapterSelect = document.getElementById('removeChapterSelect');
+                
+                if (subject) {
+                    chapterSelect.innerHTML = '<option value="">Select Chapter</option>' + 
+                        subject.chapters.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+                } else {
+                    chapterSelect.innerHTML = '<option value="">Select Chapter</option>';
+                }
+            }
+
+            updateRemoveLectures() {
+                const batchId = document.getElementById('removeLectureBatch').value;
+                const batch = this.state.batches.find(b => b.id === batchId);
+                const subjectSelect = document.getElementById('removeLectureSubject');
+                
+                if (batch) {
+                    subjectSelect.innerHTML = '<option value="">Select Subject</option>' + 
+                        batch.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+                } else {
+                    subjectSelect.innerHTML = '<option value="">Select Subject</option>';
+                }
+                document.getElementById('removeLectureChapter').innerHTML = '<option value="">Select Chapter</option>';
+                document.getElementById('removeLectureSelect').innerHTML = '<option value="">Select Lecture</option>';
+            }
+
+            updateRemoveLecturesFinal(step) {
+                if (step === 1) {
+                    // Subject selected, update chapters
+                    const batchId = document.getElementById('removeLectureBatch').value;
+                    const subjectId = document.getElementById('removeLectureSubject').value;
+                    const batch = this.state.batches.find(b => b.id === batchId);
+                    const subject = batch ? batch.subjects.find(s => s.id === subjectId) : null;
+                    const chapterSelect = document.getElementById('removeLectureChapter');
+                    
+                    if (subject) {
+                        chapterSelect.innerHTML = '<option value="">Select Chapter</option>' + 
+                            subject.chapters.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+                    } else {
+                        chapterSelect.innerHTML = '<option value="">Select Chapter</option>';
+                    }
+                    document.getElementById('removeLectureSelect').innerHTML = '<option value="">Select Lecture</option>';
+                } else if (step === 2) {
+                    // Chapter selected, update lectures
+                    const batchId = document.getElementById('removeLectureBatch').value;
+                    const subjectId = document.getElementById('removeLectureSubject').value;
+                    const chapterId = document.getElementById('removeLectureChapter').value;
+                    const batch = this.state.batches.find(b => b.id === batchId);
+                    const subject = batch ? batch.subjects.find(s => s.id === subjectId) : null;
+                    const chapter = subject ? subject.chapters.find(c => c.id === chapterId) : null;
+                    const lectureSelect = document.getElementById('removeLectureSelect');
+                    
+                    if (chapter) {
+                        lectureSelect.innerHTML = '<option value="">Select Lecture</option>' + 
+                            chapter.lectures.map(l => `<option value="${l.id}">${l.title}</option>`).join('');
+                    } else {
+                        lectureSelect.innerHTML = '<option value="">Select Lecture</option>';
+                    }
+                }
+            }
+
+            removeBatch() {
+                const batchId = document.getElementById('removeBatchSelect').value;
+                this.deleteBatch(batchId);
+                document.getElementById('removeModal').classList.add('hidden');
+            }
+
+            removeSubject() {
+                const batchId = document.getElementById('removeSubjectBatch').value;
+                const subjectId = document.getElementById('removeSubjectSelect').value;
+                
+                if (!batchId || !subjectId || !confirm('Remove this subject and all its chapters?')) return;
+                
+                const batch = this.state.batches.find(b => b.id === batchId);
+                const index = batch.subjects.findIndex(s => s.id === subjectId);
+                
+                if (index !== -1) {
+                    batch.subjects.splice(index, 1);
+                    this.saveState();
+                    this.render();
+                    alert('Subject removed successfully!');
+                    document.getElementById('removeModal').classList.add('hidden');
+                }
+            }
+
+            removeChapter() {
+                const batchId = document.getElementById('removeChapterBatch').value;
+                const subjectId = document.getElementById('removeChapterSubject').value;
+                const chapterId = document.getElementById('removeChapterSelect').value;
+                
+                if (!batchId || !subjectId || !chapterId || !confirm('Remove this chapter and all its lectures?')) return;
+                
+                const batch = this.state.batches.find(b => b.id === batchId);
+                const subject = batch.subjects.find(s => s.id === subjectId);
+                const index = subject.chapters.findIndex(c => c.id === chapterId);
+                
+                if (index !== -1) {
+                    subject.chapters.splice(index, 1);
+                    this.saveState();
+                    this.render();
+                    alert('Chapter removed successfully!');
+                    document.getElementById('removeModal').classList.add('hidden');
+                }
+            }
+
+            removeLecture() {
+                const batchId = document.getElementById('removeLectureBatch').value;
+                const subjectId = document.getElementById('removeLectureSubject').value;
+                const chapterId = document.getElementById('removeLectureChapter').value;
+                const lectureId = document.getElementById('removeLectureSelect').value;
+                
+                if (!batchId || !subjectId || !chapterId || !lectureId || !confirm('Remove this lecture?')) return;
+                
+                const batch = this.state.batches.find(b => b.id === batchId);
+                const subject = batch.subjects.find(s => s.id === subjectId);
+                const chapter = subject.chapters.find(c => c.id === chapterId);
+                const index = chapter.lectures.findIndex(l => l.id === lectureId);
+                
+                if (index !== -1) {
+                    chapter.lectures.splice(index, 1);
+                    this.saveState();
+                    this.render();
+                    alert('Lecture removed successfully!');
+                    document.getElementById('removeModal').classList.add('hidden');
+                }
+            }
+        }
+
+        const app = new App();
+    </script>
+</body>
+</html>
